@@ -1,0 +1,49 @@
+# Выкат на VPS (185.179.191.119) на каждый push в main, включая коммиты админки "admin: …".
+# Ключ DEPLOY_SSH_KEY на сервере привязан к command="/home/deploy/deploy.sh" (restrict):
+# по нему можно только вызвать выкат, ни shell, ни проброса портов.
+# Сборка идёт на сервере в отдельном релизе; сайт переключается только после успешной сборки.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Один выкат за раз; идущий не отменяем (прерванная сборка — мусор на сервере).
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: SSH-ключ и отпечаток сервера
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Выкат ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 \
+            deploy@185.179.191.119 "deploy ${GITHUB_SHA}"
+
+      - name: Проверка сайта
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+            --resolve www.bjj59.ru:443:185.179.191.119 https://www.bjj59.ru/)
+          echo "https://www.bjj59.ru/ -> $code"
+          test "$code" = 200
