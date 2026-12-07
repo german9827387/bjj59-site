@@ -24,6 +24,7 @@ type SiteSettings = {
     subtitle: string;
     offer: string[];
     ctaPrimary: string;
+    ctaNote: string;
     ctaSecondary: string;
     stats: Stat[];
   };
@@ -95,6 +96,7 @@ export default function AdminSettings() {
             subtitle: d.hero?.subtitle ?? "",
             offer: d.hero?.offer ?? [],
             ctaPrimary: d.hero?.ctaPrimary ?? "",
+            ctaNote: d.hero?.ctaNote ?? "",
             ctaSecondary: d.hero?.ctaSecondary ?? "",
             stats: (d.hero?.stats ?? []).map((s) => ({ target: s.target, suffix: s.suffix ?? "", label: s.label })),
           },
@@ -219,6 +221,10 @@ export default function AdminSettings() {
               <input value={hero.ctaSecondary} onChange={(e) => patchHero({ ctaSecondary: e.target.value })} className="admin-input" />
             </Field>
           </div>
+
+          <Field label="Подпись под кнопкой">
+            <input value={hero.ctaNote} onChange={(e) => patchHero({ ctaNote: e.target.value })} className="admin-input" />
+          </Field>
 
           <div>
             <div className="flex items-center justify-between mb-2">

@@ -174,8 +174,9 @@ export default function Hero() {
           style={{ animationDelay: "0.35s" }}
         >
           {hero.offer.map((item, i) => (
-            <li key={item} className="flex items-center gap-3 text-[#93A2B8] text-[13.5px]">
+            <li key={item} className="flex items-center gap-2 text-[#DCE5F0] font-medium text-[13.5px]">
               {i > 0 && <span className="hidden sm:inline text-[#2A3448]">·</span>}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               {item}
             </li>
           ))}
@@ -192,6 +193,11 @@ export default function Hero() {
             <span className="relative z-10">{hero.ctaPrimary}</span>
             <div className="absolute inset-0 rounded-md bg-gradient-to-r from-blue-500 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity blur-sm -z-10" />
           </button>
+          {hero.ctaNote && (
+            <p className="sm:hidden text-[#93A2B8] text-[12.5px] leading-snug text-center max-w-[40ch] -mt-1">
+              {hero.ctaNote}
+            </p>
+          )}
           <div className="flex gap-2">
             <a
               href={TG_URL}
@@ -217,6 +223,11 @@ export default function Hero() {
             </a>
           </div>
           </div>
+          {hero.ctaNote && (
+            <p className="hidden sm:block text-[#93A2B8] text-[12.5px] sm:text-[13px] leading-snug text-center sm:text-left max-w-[44ch] mx-auto sm:mx-0">
+              {hero.ctaNote}
+            </p>
+          )}
         </div>
 
         {/* Stats */}
@@ -226,9 +237,10 @@ export default function Hero() {
         <div className={`hero-fade order-4 sm:order-6 grid grid-cols-2 gap-2 sm:flex sm:gap-0 sm:border-t sm:border-white/10 sm:pt-5 mt-[18px] sm:mt-14 mb-0 w-full sm:max-w-none`} style={{ animationDelay: "0.7s" }}>
           {/* Оценка — первая ячейка ленты, как в макете. На телефоне лента
               превращается в плашки, и оценка уходит отдельной строкой ниже. */}
-          <div className="flex items-baseline gap-2 rounded-md bg-[rgba(9,13,22,0.68)] border border-[rgba(148,178,222,0.13)] px-[13px] py-[11px] sm:items-center sm:gap-2.5 sm:rounded-none sm:bg-transparent sm:border-0 sm:p-0 sm:pr-7 sm:border-r sm:border-white/10">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:flex-nowrap rounded-md bg-[rgba(9,13,22,0.68)] border border-[rgba(148,178,222,0.13)] px-[13px] py-[11px] sm:items-center sm:gap-2.5 sm:rounded-none sm:bg-transparent sm:border-0 sm:p-0 sm:pr-7 sm:border-r sm:border-white/10">
             <span className="text-white text-[19px] sm:text-[22px] font-bold tracking-[-0.02em] leading-none">5.0</span>
             <span className="text-[#7E8CA0] sm:text-[#5D6B80] text-[10.5px] sm:text-[11.5px] leading-[1.35] text-left">оценка<span className="hidden sm:inline"><br />Google · Яндекс · 2ГИС</span></span>
+            <span className="basis-full sm:hidden text-[#7E8CA0] text-[10.5px] leading-none whitespace-nowrap">Google · Яндекс · 2ГИС</span>
           </div>
           {hero.stats.map((stat) => (
             <div
