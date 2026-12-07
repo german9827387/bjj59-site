@@ -10,7 +10,6 @@ const LeadForm = dynamic(() => import("@/components/LeadForm"));
 const Pricing = dynamic(() => import("@/components/Pricing"));
 const PersonalTraining = dynamic(() => import("@/components/PersonalTraining"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
-const CTA = dynamic(() => import("@/components/CTA"));
 const FirstTraining = dynamic(() => import("@/components/FirstTraining"));
 const GymGallery = dynamic(() => import("@/components/GymGallery"));
 const Awards = dynamic(() => import("@/components/Awards"));
@@ -31,7 +30,6 @@ export default function Home() {
       <Pricing />
       <PersonalTraining />
       <FAQ />
-      <CTA />
       <FirstTraining />
       <Awards />
       <Results />

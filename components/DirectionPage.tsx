@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Check, ArrowLeft } from "lucide-react";
 import Image from "next/image";
-import CTA from "./CTA";
 import Pricing from "./Pricing";
 import Link from "next/link";
 import Reveal from "./Reveal";
@@ -257,7 +256,6 @@ export default function DirectionPage({
       </section>
 
       <Pricing />
-      <CTA />
       <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
