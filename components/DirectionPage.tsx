@@ -266,7 +266,7 @@ export default function DirectionPage({
         </div>
       </section>
 
-      <Pricing />
+      <Pricing strip="personal" />
 
       {/* Другие направления: внутренние ссылки между страницами направлений.
           Раньше отсюда вели только «На главную» и якоря — вес между /bjj,

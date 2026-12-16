@@ -5,11 +5,27 @@ import { Check, ArrowRight, Gift } from "lucide-react";
 import pricingJson from "@/data/pricing.json";
 import Reveal from "./Reveal";
 import LeadModal from "./LeadModal";
+import PersonalModal from "./PersonalModal";
+import { personalPriceLine, formatPrice } from "@/lib/personal";
 
 const plans = pricingJson;
+const personalPrice = personalPriceLine();
 
-export default function Pricing() {
+type PricingProps = {
+  /** Полоска под блоком цен: сертификат (по умолчанию) или персональные тренировки */
+  strip?: "gift" | "personal";
+};
+
+export default function Pricing({ strip = "gift" }: PricingProps) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [personalOpen, setPersonalOpen] = useState(false);
+
+  // На главной есть секция #personal — прокручиваем к ней; на страницах направлений её нет — открываем окно.
+  const openPersonal = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (document.getElementById("personal")) return;
+    e.preventDefault();
+    setPersonalOpen(true);
+  };
   return (
     <>
     <section id="pricing" className="relative py-20 lg:py-28 bg-[#0d1525] overflow-hidden">
@@ -106,7 +122,30 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Полоска подарочного сертификата под блоком цен */}
+        {/* Полоска под блоком цен: персональные (страницы направлений) или сертификат (главная); не карточкой — сломала бы сетку 4+4 */}
+        {strip === "personal" ? (
+        <Reveal delay={220}>
+          <a
+            href="#personal"
+            onClick={openPersonal}
+            className="group mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-blue-500/25 bg-gradient-to-r from-blue-500/[0.08] to-cyan-500/[0.04] px-5 sm:px-7 py-5 hover:border-blue-400/50 transition-colors"
+          >
+            <div className="text-center sm:text-left">
+              <div className="text-white font-black text-base sm:text-lg">
+                Нужен результат быстрее?
+              </div>
+              <div className="text-gray-400 text-sm mt-1">
+                Персональные тренировки — от {formatPrice(personalPrice.solo)} ₽ за занятие
+                {personalPrice.pair > 0 && <> · вдвоём — от {formatPrice(personalPrice.pair)} ₽ с человека</>}
+              </div>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-2 text-blue-400 font-bold text-sm border border-blue-500/40 rounded-md px-5 py-2.5 group-hover:bg-blue-500/10 transition-colors">
+              Подробнее
+              <ArrowRight size={16} />
+            </span>
+          </a>
+        </Reveal>
+        ) : (
         <Reveal delay={220}>
           <Link
             href="/gift"
@@ -132,9 +171,13 @@ export default function Pricing() {
             </span>
           </Link>
         </Reveal>
+        )}
       </div>
     </section>
     <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
-        </>
+    {strip === "personal" && (
+      <PersonalModal isOpen={personalOpen} onClose={() => setPersonalOpen(false)} />
+    )}
+    </>
   );
 }
