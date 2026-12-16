@@ -105,6 +105,8 @@ const pageLinks = [
   { label: "Детям", href: "/deti" },
   { label: "Взрослым", href: "/vzroslym" },
   { label: "Персональные тренировки", href: "/personalnye-trenirovki" },
+  { label: "Для женщин", href: "/dlya-zhenshchin" },
+  { label: "Цены", href: "/ceny" },
   { label: "Расписание", href: "/schedule" },
 ];
 
