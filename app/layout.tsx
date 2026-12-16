@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import TgLinkHandler from "@/components/TgLinkHandler";
 import { ClientShells } from "@/components/ClientShells";
 import HideOnAdmin from "@/components/HideOnAdmin";
-import { yearsInPerm } from "@/lib/academy";
 import reviewsJson from "@/data/reviews.json";
 
 // ← Замени на свой ID счётчика Яндекс.Метрики
@@ -26,7 +25,11 @@ const jsonLd = {
   "telephone": "+79958654244",
   "priceRange": "₽₽",
   "image": "https://www.bjj59.ru/hero-poster.jpg",
-  "description": "Академия единоборств в Перми — BJJ, ММА, бокс, грэпплинг для детей и взрослых.",
+  "description": "Академия единоборств в Перми — BJJ, бокс, грэпплинг для детей и взрослых. Мотовилихинский район, Городские Горки.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Пермь"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ул. Аркадия Гайдара 8б",
@@ -72,9 +75,9 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bjj59.ru"),
-  title: "GS academy — Единоборства в Перми | BJJ, ММА, Бокс",
-  description: `Академия единоборств в Перми. BJJ, ММА, бокс для детей с 3 лет и взрослых. ${yearsInPerm()} лет, 513 учеников. Первое занятие бесплатно.`,
-  keywords: ["академия единоборств Пермь", "BJJ Пермь", "ММА Пермь", "бокс Пермь", "грэпплинг Пермь", "GS academy", "джиу-джитсу Пермь"],
+  title: "GS academy — Единоборства в Перми | BJJ, Бокс, Грэпплинг",
+  description: "Академия единоборств в Перми: BJJ, бокс, грэпплинг для детей с 3 лет и взрослых. Мотовилихинский район, Городские Горки. Первое занятие бесплатно.",
+  keywords: ["академия единоборств Пермь", "BJJ Пермь", "бокс Пермь", "грэпплинг Пермь", "GS academy", "джиу-джитсу Пермь"],
   // canonical здесь не задаётся: из корневого layout его наследовала каждая
   // страница без своего (юридические, админка) и объявляла себя копией
   // главной. Главная задаёт свой в app/page.tsx, остальные — у себя.
@@ -87,7 +90,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "GS academy — Академия единоборств в Перми",
-    description: "Бразильское джиу-джитсу, ММА, бокс, грэпплинг для детей и взрослых в Перми. Первое занятие бесплатно!",
+    description: "Бразильское джиу-джитсу, бокс, грэпплинг для детей и взрослых в Перми. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru",
     siteName: "GS academy",
     locale: "ru_RU",
@@ -104,7 +107,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GS academy — Академия единоборств в Перми",
-    description: "Бразильское джиу-джитсу, ММА, бокс, грэпплинг для детей и взрослых в Перми.",
+    description: "Бразильское джиу-джитсу, бокс, грэпплинг для детей и взрослых в Перми.",
     images: ["/hero-poster.jpg"],
   },
 };

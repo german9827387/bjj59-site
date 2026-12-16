@@ -101,6 +101,13 @@ const messengers = [
   },
 ];
 
+const pageLinks = [
+  { label: "Детям", href: "/deti" },
+  { label: "Взрослым", href: "/vzroslym" },
+  { label: "Персональные тренировки", href: "/personalnye-trenirovki" },
+  { label: "Расписание", href: "/schedule" },
+];
+
 const legalLinks = [
   { label: "Подарочный сертификат", href: "/gift" },
   { label: "Политика конфиденциальности", href: "/privacy" },
@@ -122,6 +129,9 @@ export default function Footer() {
               <li className="flex items-start gap-2.5 text-gray-300 text-sm">
                 <MapPin size={16} className="text-blue-500 shrink-0 mt-0.5" />
                 <span>г. Пермь, ул. Аркадия Гайдара 8б</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-gray-400 text-sm pl-[26px]">
+                <span>Мотовилихинский район, Городские Горки</span>
               </li>
               <li className="flex items-start gap-2.5 text-gray-400 text-sm pl-[26px]">
                 <span>🚶 3 мин от ТЦ КИТ · 🚗 Парковка бесплатно</span>
@@ -173,8 +183,17 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Ссылки на посадочные страницы: из подвала их видно на каждой странице сайта */}
+        <nav aria-label="Разделы сайта" className="mt-10 pt-6 border-t border-[#1e1e1e] flex flex-wrap gap-x-6 gap-y-2">
+          {pageLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="text-gray-300 hover:text-blue-400 text-sm font-medium transition-colors">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
         {/* Bottom */}
-        <div className="mt-10 pt-6 border-t border-[#1e1e1e] flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-6 pt-6 border-t border-[#1e1e1e] flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
             <Image src="/logo.png" alt="GS academy" width={120} height={40} quality={60} className="h-7 w-auto object-contain" />
             <p className="text-gray-500 text-xs">

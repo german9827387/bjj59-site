@@ -30,9 +30,9 @@ const STEP1: Record<string, { q: string; options: { id: string; emoji: string; l
   child: {
     q: "Сколько лет ребёнку?",
     options: [
-      { id: "3–5 лет", emoji: "🐣", label: "3–5 лет" },
-      { id: "6–12 лет", emoji: "🎒", label: "6–12 лет" },
-      { id: "13+ лет", emoji: "🎓", label: "13+ лет" },
+      { id: "с 3 лет", emoji: "🐣", label: "с 3 лет" },
+      { id: "6–9 лет", emoji: "🎒", label: "6–9 лет" },
+      { id: "10–14 лет", emoji: "🎓", label: "10–14 лет" },
     ],
   },
   family: {

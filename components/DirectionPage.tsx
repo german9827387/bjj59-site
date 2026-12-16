@@ -9,6 +9,7 @@ import directionsJson from "@/data/directions.json";
 import Reveal from "./Reveal";
 import { yearsInPerm } from "@/lib/academy";
 import LeadModal from "./LeadModal";
+import { LANDING_LINKS } from "./LandingPage";
 
 interface Reason {
   title: string;
@@ -17,6 +18,8 @@ interface Reason {
 
 interface DirectionPageProps {
   title: string;
+  /** Короткое название для заголовка «Почему выбирают …?»; по умолчанию — title. */
+  shortTitle?: string;
   subtitle: string;
   tagline: string;
   description: string;
@@ -42,6 +45,7 @@ const stats = [
 
 export default function DirectionPage({
   title,
+  shortTitle,
   subtitle,
   tagline,
   description,
@@ -184,7 +188,7 @@ export default function DirectionPage({
                   className="bg-clip-text text-transparent"
                   style={{ backgroundImage: `linear-gradient(90deg, ${accent}, ${accent}88)` }}
                 >
-                  {title.toLowerCase()}?
+                  {(shortTitle ?? title).toLowerCase()}?
                 </span>
               </h2>
             </Reveal>
@@ -282,6 +286,17 @@ export default function DirectionPage({
                   className="group flex items-center justify-between gap-3 bg-[#0d0d0d] border border-[#1a1a1a] hover:border-white/20 rounded-xl px-5 py-4 text-gray-200 hover:text-white transition-colors"
                 >
                   <span className="font-semibold text-sm">{d.title} в Перми</span>
+                  <ArrowRight size={15} className="shrink-0 text-gray-500 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </li>
+            ))}
+            {LANDING_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="group flex items-center justify-between gap-3 bg-[#0d0d0d] border border-[#1a1a1a] hover:border-white/20 rounded-xl px-5 py-4 text-gray-200 hover:text-white transition-colors"
+                >
+                  <span className="font-semibold text-sm">{l.label}</span>
                   <ArrowRight size={15} className="shrink-0 text-gray-500 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </li>

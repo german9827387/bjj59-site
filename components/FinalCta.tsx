@@ -25,7 +25,7 @@ const linkCls =
  * дочитавший страницу, получает кнопку записи. Тексты — из настроек первого
  * экрана, чтобы оффер правился в одном месте.
  */
-export default function FinalCta() {
+export default function FinalCta({ source = "Оффер перед подвалом" }: { source?: string } = {}) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -112,7 +112,7 @@ export default function FinalCta() {
         </Reveal>
       </div>
 
-      <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} source="Оффер перед подвалом" />
+      <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} source={source} />
     </section>
   );
 }

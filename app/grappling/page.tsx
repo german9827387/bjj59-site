@@ -2,11 +2,13 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "Грэпплинг в Перми | GS academy",
+  title: "Грэпплинг и борьба в Перми для детей и взрослых | GS academy",
   description:
-    "Секция грэпплинга в Перми — GS academy. Борьба без ударов для детей и взрослых. Первое занятие бесплатно!",
+    "Грэпплинг и борьба в Перми — GS academy. Борьба без ударов для детей и взрослых: захваты, броски, партер. Первое занятие бесплатно!",
   keywords: [
     "грэпплинг Пермь",
+    "борьба Пермь",
+    "борьба для детей Пермь",
     "grappling Пермь",
     "секция грэпплинга Пермь",
     "борьба без ударов Пермь",
@@ -16,9 +18,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.bjj59.ru/grappling" },
   openGraph: {
-    title: "Грэпплинг в Перми | GS academy",
+    title: "Грэпплинг и борьба в Перми для детей и взрослых | GS academy",
     description:
-      "Секция грэпплинга в Перми. Борьба без ударов — техника и стратегия. Первое занятие бесплатно!",
+      "Секция грэпплинга и борьбы в Перми для детей и взрослых. Борьба без ударов — техника и стратегия. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/grappling",
     siteName: "GS academy",
     locale: "ru_RU",
@@ -34,8 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Грэпплинг в Перми | GS academy",
-    description: "Секция грэпплинга в Перми. Первое занятие бесплатно!",
+    title: "Грэпплинг и борьба в Перми для детей и взрослых | GS academy",
+    description: "Секция грэпплинга и борьбы в Перми. Первое занятие бесплатно!",
     images: ["/grappling.jpg"],
   },
 };
@@ -43,8 +45,9 @@ export const metadata: Metadata = {
 export default function GrapplingPage() {
   return (
     <DirectionPage
-      title="Грэпплинг"
-      subtitle="в Перми"
+      title="Грэпплинг и борьба"
+      shortTitle="Грэпплинг"
+      subtitle="Для детей и взрослых"
       tagline="БОРЬБА БЕЗ УДАРОВ — ТЕХНИКА И СТРАТЕГИЯ"
       description="Грэпплинг — вид борьбы без ударов, включающий приёмы захватов, бросков, болевых и удушающих приёмов в партере. Популярен среди спортсменов всех уровней. Развивает силу, гибкость, тактическое мышление и отлично дополняет другие единоборства."
       reasons={[

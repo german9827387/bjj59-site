@@ -2,12 +2,13 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "Бразильское джиу-джитсу в Перми | GS academy",
+  title: "Бразильское джиу-джитсу (БЖЖ, BJJ) в Перми | GS academy",
   description:
-    "Бразильское джиу-джитсу в Перми — GS academy. Тренировки для детей и взрослых, 6 чёрных поясов Alliance. Первое занятие бесплатно!",
+    "Бразильское джиу-джитсу (БЖЖ, BJJ) в Перми — GS academy. Тренировки для детей с 3 лет и взрослых, 6 чёрных поясов Alliance. Первое занятие бесплатно!",
   keywords: [
     "бразильское джиу-джитсу Пермь",
     "BJJ Пермь",
+    "БЖЖ Пермь",
     "джиу-джитсу Пермь",
     "BJJ для детей Пермь",
     "BJJ для взрослых Пермь",
@@ -16,9 +17,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.bjj59.ru/bjj" },
   openGraph: {
-    title: "Бразильское джиу-джитсу в Перми | GS academy",
+    title: "Бразильское джиу-джитсу (БЖЖ, BJJ) в Перми | GS academy",
     description:
-      "Тренировки BJJ для детей и взрослых в Перми. 6 чёрных поясов, члены команды Alliance. Первое занятие бесплатно!",
+      "Тренировки БЖЖ (BJJ) для детей с 3 лет и взрослых в Перми. 6 чёрных поясов, члены команды Alliance. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/bjj",
     siteName: "GS academy",
     locale: "ru_RU",
@@ -34,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Бразильское джиу-джитсу в Перми | GS academy",
-    description: "Тренировки BJJ для детей и взрослых в Перми. Первое занятие бесплатно!",
+    title: "Бразильское джиу-джитсу (БЖЖ, BJJ) в Перми | GS academy",
+    description: "Тренировки БЖЖ (BJJ) для детей с 3 лет и взрослых в Перми. Первое занятие бесплатно!",
     images: ["/bjj.jpg"],
   },
 };
@@ -43,8 +44,9 @@ export const metadata: Metadata = {
 export default function BJJPage() {
   return (
     <DirectionPage
-      title="Бразильское Джиу-Джитсу"
-      subtitle="в Перми"
+      title="Бразильское Джиу-Джитсу (БЖЖ, BJJ)"
+      shortTitle="Бразильское Джиу-Джитсу"
+      subtitle="Для детей с 3 лет и взрослых"
       tagline="ОСНОВЫ ДЖИУ-ДЖИТСУ: СИЛА ТЕХНИКИ ПРОТИВ СИЛЫ МЫШЦ"
       description="Бразильское джиу-джитсу — это боевое искусство, которое позволяет побеждать соперника за счёт техники, гибкости и стратегии, а не грубой физической силы. Если вы ищете способ укрепить тело, развить уверенность в себе, научиться защищаться в дружной атмосфере — занятия джиу-джитсу в нашей академии идеальный выбор!"
       reasons={[
