@@ -25,7 +25,7 @@ export const OPERATOR = {
   phone: "8 (995) 865-42-44",
   phoneLink: "tel:+79958654244",
   site: "bjj59.ru",
-  brand: "GSAcademy",
+  brand: "GS academy",
 } as const;
 
 /** Дата действующей редакции документов. */

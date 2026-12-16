@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { X, User, Users, Check } from "lucide-react";
 import LeadModal from "./LeadModal";
 import PlanRow from "./PersonalPlanRow";
-import { personalReasons, personalFormats, formatPrice, minPerPerson } from "@/lib/personal";
+import { personalReasons, personalFormats, formatPrice, personalPriceLine } from "@/lib/personal";
 import { reachGoal } from "@/lib/lead-utils";
+
+const price = personalPriceLine();
 
 interface PersonalModalProps {
   isOpen: boolean;
@@ -92,9 +94,15 @@ export default function PersonalModal({ isOpen, onClose }: PersonalModalProps) {
             <p className="text-gray-300 text-sm mt-4">
               от{" "}
               <span className="text-white font-black text-xl">
-                {formatPrice(minPerPerson())} ₽
+                {formatPrice(price.solo)} ₽
               </span>{" "}
-              с человека за тренировку
+              за занятие
+              {price.pair > 0 && (
+                <>
+                  {" · "}вдвоём — от{" "}
+                  <span className="text-white font-bold">{formatPrice(price.pair)} ₽</span> с человека
+                </>
+              )}
             </p>
 
             <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mt-6">

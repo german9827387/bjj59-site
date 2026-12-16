@@ -27,7 +27,7 @@ function LazyMap() {
           height="100%"
           frameBorder="0"
           allowFullScreen
-          title="Карта GSAcademy — г. Пермь, ул. Аркадия Гайдара 8б"
+          title="Карта GS academy — г. Пермь, ул. Аркадия Гайдара 8б"
           className="w-full h-full"
           style={{ minHeight: "320px" }}
         />

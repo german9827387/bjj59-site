@@ -65,7 +65,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center group">
             <Image
               src="/logo.png"
-              alt="GS Academy"
+              alt="GS academy"
               width={120}
               height={40}
               className="h-10 w-auto object-contain"

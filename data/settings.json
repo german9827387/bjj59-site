@@ -7,7 +7,7 @@
     "subtitle": "",
     "offer": [
       "Экипировку дадим на месте",
-      "Группу подберём под ваш возраст и уровень"
+      "Заморозим абонемент без справок"
     ],
     "ctaPrimary": "Записаться на бесплатное занятие",
     "ctaNote": "Первое занятие в каждом направлении — бесплатно. Попробуйте борьбу и бокс, познакомьтесь с тренерами",
@@ -19,9 +19,9 @@
         "label": "Учеников"
       },
       {
-        "target": 88,
-        "suffix": "+",
-        "label": "Отзывов"
+        "target": 90,
+        "suffix": "",
+        "label": "Мест бесплатной парковки"
       },
       {
         "target": 14,
@@ -38,12 +38,19 @@
     "vk": "https://vk.com/bjjperm59",
     "yandexMaps": "https://yandex.ru/maps/org/gsacademy/13932890682/",
     "yandexReviews": "https://yandex.ru/maps/org/gsacademy/13932890682/reviews/",
-    "reviewsCount": "88",
+    "reviewsCount": "150+",
     "reviewLinks": {
-      "Google": "",
-      "2ГИС": "",
+      "Google": "https://share.google/wamJ2J4V16Fb88CiK",
+      "2ГИС": "https://2gis.ru/perm/firm/70000001006776807/tab/reviews",
       "Яндекс": "https://yandex.ru/maps/org/gsacademy/13932890682/reviews/",
       "ВКонтакте": "https://vk.com/bjjperm59"
+    }
+  },
+  "finalCta": {
+    "awards": {
+      "target": 300,
+      "suffix": "+",
+      "label": "наград"
     }
   }
 }

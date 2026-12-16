@@ -17,6 +17,24 @@ function formatDate(unix: number) {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} г.`;
 }
 
+/**
+ * Подпись к фото новости — из текста самого поста: первая непустая строка,
+ * обрезанная по слову. Раньше alt был пустым, и для поиска по картинкам фото
+ * было безымянным.
+ */
+function photoAlt(post: VkPost, idx?: number): string {
+  const first = post.text.split("\n").map((l) => l.trim()).find(Boolean) ?? "";
+  const max = 110;
+  let alt = first;
+  if (alt.length > max) {
+    const cut = alt.slice(0, max);
+    const sp = cut.lastIndexOf(" ");
+    alt = `${(sp > 40 ? cut.slice(0, sp) : cut).replace(/[\s,.:;—-]+$/, "")}…`;
+  }
+  if (!alt) alt = `Новость GS academy от ${formatDate(post.date)}`;
+  return idx !== undefined && post.photos.length > 1 ? `${alt} — фото ${idx + 1}` : alt;
+}
+
 function Modal({ post, onClose }: { post: VkPost; onClose: () => void }) {
   const [photoIdx, setPhotoIdx] = useState(0);
 
@@ -57,7 +75,7 @@ function Modal({ post, onClose }: { post: VkPost; onClose: () => void }) {
           <div className="relative w-full aspect-video bg-black rounded-t-2xl overflow-hidden">
             <Image
               src={currentPhoto}
-              alt=""
+              alt={photoAlt(post, photoIdx)}
               fill
               className="object-contain"
               sizes="672px"
@@ -127,7 +145,7 @@ function OverlayCard({ post, featured = false, onClick }: { post: VkPost; featur
       {cover ? (
         <Image
           src={cover}
-          alt=""
+          alt={photoAlt(post)}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes={featured ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, 33vw"}

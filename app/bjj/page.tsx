@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "Бразильское джиу-джитсу в Перми | GSAcademy",
+  title: "Бразильское джиу-джитсу в Перми | GS academy",
   description:
-    "Бразильское джиу-джитсу в Перми — GSAcademy. Тренировки для детей и взрослых, 6 чёрных поясов Alliance. Первое занятие бесплатно!",
+    "Бразильское джиу-джитсу в Перми — GS academy. Тренировки для детей и взрослых, 6 чёрных поясов Alliance. Первое занятие бесплатно!",
   keywords: [
     "бразильское джиу-джитсу Пермь",
     "BJJ Пермь",
@@ -12,29 +12,29 @@ export const metadata: Metadata = {
     "BJJ для детей Пермь",
     "BJJ для взрослых Пермь",
     "секция джиу-джитсу Пермь",
-    "GSAcademy BJJ",
+    "GS academy BJJ",
   ],
   alternates: { canonical: "https://www.bjj59.ru/bjj" },
   openGraph: {
-    title: "Бразильское джиу-джитсу в Перми | GSAcademy",
+    title: "Бразильское джиу-джитсу в Перми | GS academy",
     description:
       "Тренировки BJJ для детей и взрослых в Перми. 6 чёрных поясов, члены команды Alliance. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/bjj",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
     images: [
       {
         url: "/bjj.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Бразильское джиу-джитсу в Перми — GSAcademy",
+        width: 1280,
+        height: 853,
+        alt: "Бразильское джиу-джитсу в Перми — GS academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Бразильское джиу-джитсу в Перми | GSAcademy",
+    title: "Бразильское джиу-джитсу в Перми | GS academy",
     description: "Тренировки BJJ для детей и взрослых в Перми. Первое занятие бесплатно!",
     images: ["/bjj.jpg"],
   },

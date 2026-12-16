@@ -8,6 +8,7 @@ import TgLinkHandler from "@/components/TgLinkHandler";
 import { ClientShells } from "@/components/ClientShells";
 import HideOnAdmin from "@/components/HideOnAdmin";
 import { yearsInPerm } from "@/lib/academy";
+import reviewsJson from "@/data/reviews.json";
 
 // ← Замени на свой ID счётчика Яндекс.Метрики
 const YM_ID = 44430424;
@@ -20,7 +21,7 @@ export const viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "SportsActivityLocation"],
-  "name": "GSAcademy",
+  "name": "GS academy",
   "url": "https://www.bjj59.ru",
   "telephone": "+79958654244",
   "priceRange": "₽₽",
@@ -43,7 +44,7 @@ const jsonLd = {
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
-    "reviewCount": "88"
+    "reviewCount": String(reviewsJson.length)
   },
   "sameAs": [
     "https://vk.com/bjjperm59",
@@ -71,12 +72,12 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bjj59.ru"),
-  title: "GSAcademy — Единоборства в Перми | BJJ, ММА, Бокс",
+  title: "GS academy — Единоборства в Перми | BJJ, ММА, Бокс",
   description: `Академия единоборств в Перми. BJJ, ММА, бокс для детей с 3 лет и взрослых. ${yearsInPerm()} лет, 513 учеников. Первое занятие бесплатно.`,
-  keywords: ["академия единоборств Пермь", "BJJ Пермь", "ММА Пермь", "бокс Пермь", "грэпплинг Пермь", "GSAcademy", "джиу-джитсу Пермь"],
-  alternates: {
-    canonical: "https://www.bjj59.ru",
-  },
+  keywords: ["академия единоборств Пермь", "BJJ Пермь", "ММА Пермь", "бокс Пермь", "грэпплинг Пермь", "GS academy", "джиу-джитсу Пермь"],
+  // canonical здесь не задаётся: из корневого layout его наследовала каждая
+  // страница без своего (юридические, админка) и объявляла себя копией
+  // главной. Главная задаёт свой в app/page.tsx, остальные — у себя.
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -85,10 +86,10 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "GSAcademy — Академия единоборств в Перми",
+    title: "GS academy — Академия единоборств в Перми",
     description: "Бразильское джиу-джитсу, ММА, бокс, грэпплинг для детей и взрослых в Перми. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
     images: [
@@ -96,13 +97,13 @@ export const metadata: Metadata = {
         url: "/hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "GSAcademy — Академия единоборств в Перми",
+        alt: "GS academy — Академия единоборств в Перми",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GSAcademy — Академия единоборств в Перми",
+    title: "GS academy — Академия единоборств в Перми",
     description: "Бразильское джиу-джитсу, ММА, бокс, грэпплинг для детей и взрослых в Перми.",
     images: ["/hero-poster.jpg"],
   },

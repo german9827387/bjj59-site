@@ -120,7 +120,7 @@ function CertificateBuilder() {
     ctx.textAlign = "left";
     ctx.fillStyle = "#ffffff";
     ctx.font = `900 62px ${family}`;
-    ctx.fillText("GSAcademy", 110, 150);
+    ctx.fillText("GS academy", 110, 150);
     ctx.fillStyle = "rgba(147,197,253,0.75)";
     ctx.font = `600 22px ${family}`;
     drawTracked(ctx, "АКАДЕМИЯ ЕДИНОБОРСТВ · ПЕРМЬ", 112, 192, 4.5, "left");

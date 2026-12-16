@@ -1,33 +1,14 @@
 "use client";
 import { useState } from "react";
-import { Check, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Check, ArrowRight, Gift } from "lucide-react";
 import pricingJson from "@/data/pricing.json";
 import Reveal from "./Reveal";
 import LeadModal from "./LeadModal";
-import PersonalModal from "./PersonalModal";
-import { minPerPerson, formatPrice } from "@/lib/personal";
 
 const plans = pricingJson;
-const personalFrom = formatPrice(minPerPerson());
 
 export default function Pricing() {
-  const [personalOpen, setPersonalOpen] = useState(false);
-
-  /**
-   * «Подробнее» у персоналок ведёт на якорь `#personal`, а секция с этим
-   * якорем есть только на главной. Блок цен при этом выводится и на страницах
-   * направлений — там ссылка вела в пустоту, и клик не делал ничего.
-   *
-   * Решаем в момент клика, а не сборки: где секция есть — прокручиваем к ней,
-   * где нет — открываем окно. Одно правило, и оно не сломается, если секцию
-   * когда-нибудь добавят на страницы направлений.
-   */
-  const openPersonal = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (document.getElementById("personal")) return;
-    e.preventDefault();
-    setPersonalOpen(true);
-  };
-
   const [modalOpen, setModalOpen] = useState(false);
   return (
     <>
@@ -125,31 +106,35 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Мостик к персоналкам: не лишней карточкой — она сломала бы сетку 4+4 */}
+        {/* Полоска подарочного сертификата под блоком цен */}
         <Reveal delay={220}>
-          <a
-            href="#personal"
-            onClick={openPersonal}
-            className="group mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-blue-500/25 bg-gradient-to-r from-blue-500/[0.08] to-cyan-500/[0.04] px-5 sm:px-7 py-5 hover:border-blue-400/50 transition-colors"
+          <Link
+            href="/gift"
+            className="group relative overflow-hidden mt-4 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a1220] px-5 sm:px-7 py-5 hover:border-amber-400/40 transition-colors"
           >
-            <div className="text-center sm:text-left">
-              <div className="text-white font-black text-base sm:text-lg">
-                Нужен результат быстрее?
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_120%_at_0%_0%,rgba(251,191,36,0.12),transparent)]" />
+            <div className="relative flex items-center gap-4 min-w-0">
+              <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-amber-400/20 to-orange-400/10 border border-amber-400/30 flex items-center justify-center">
+                <Gift className="text-amber-400 w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
               </div>
-              <div className="text-gray-400 text-sm mt-1">
-                Персональные тренировки — от {personalFrom} ₽ с человека за занятие
+              <div className="text-left min-w-0">
+                <div className="text-white font-black text-base sm:text-lg">
+                  Ищете подарок?
+                </div>
+                <div className="text-gray-400 text-sm mt-1">
+                  Подарочный сертификат на тренировки — для детей и взрослых
+                </div>
               </div>
             </div>
-            <span className="shrink-0 inline-flex items-center gap-2 text-blue-400 font-bold text-sm border border-blue-500/40 rounded-md px-5 py-2.5 group-hover:bg-blue-500/10 transition-colors">
+            <span className="relative shrink-0 inline-flex items-center justify-center gap-2 text-amber-400 font-bold text-sm border border-amber-400/40 rounded-md px-5 py-2.5 group-hover:bg-amber-400/10 transition-colors">
               Подробнее
               <ArrowRight size={16} />
             </span>
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>
     <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
-    <PersonalModal isOpen={personalOpen} onClose={() => setPersonalOpen(false)} />
-    </>
+        </>
   );
 }

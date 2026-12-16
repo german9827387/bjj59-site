@@ -3,11 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Clock, Navigation } from "lucide-react";
 import { useRef, useEffect, useState, useSyncExternalStore } from "react";
-import LeadModal from "./LeadModal";
 import { TG_HANDLE, MAX_URL } from "@/lib/contacts";
-import settingsJson from "@/data/settings.json";
-
-const { hero } = settingsJson;
 
 function LazyFooterMap() {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,7 +24,7 @@ function LazyFooterMap() {
         <iframe
           src="https://yandex.ru/map-widget/v1/?ll=56.29609%2C58.001796&z=17&pt=56.29609,58.001796,pm2rdm&l=map"
           width="100%" height="100%" frameBorder="0" allowFullScreen
-          title="Карта GSAcademy" className="w-full h-full"
+          title="Карта GS academy" className="w-full h-full"
         />
       ) : (
         <div className="w-full h-full bg-[#0d0d0d]" style={{ minHeight: "180px" }} />
@@ -113,15 +109,14 @@ const legalLinks = [
 ];
 
 export default function Footer() {
-  const [modalOpen, setModalOpen] = useState(false);
   return (
     <>
     <footer id="contacts" className="bg-[#0a0a0a] border-t border-[#1e1e1e]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
           {/* Контакты */}
-          <div className="order-2 md:order-1">
+          <div>
             <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5 bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">Контакты</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5 text-gray-300 text-sm">
@@ -161,30 +156,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Оффер первого экрана */}
-          <div className="order-1 md:order-2 rounded-xl border border-[rgba(148,178,222,0.18)] bg-gradient-to-br from-blue-500/[0.08] to-transparent p-6 text-left">
-            <p className="text-xl sm:text-2xl font-bold text-white leading-snug">{hero.title3}</p>
-            <ul className="mt-4 space-y-2">
-              {hero.offer.map((item) => (
-                <li key={item} className="flex items-center gap-2 text-[#DCE5F0] text-sm font-medium">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <button
-              onClick={() => setModalOpen(true)}
-              className="mt-6 w-full md:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-4 px-8 rounded-md text-[15px] hover:opacity-90 transition-all shadow-2xl shadow-blue-500/30"
-            >
-              {hero.ctaPrimary}
-            </button>
-            {hero.ctaNote && (
-              <p className="mt-3 text-[#93A2B8] text-[13px] leading-snug">{hero.ctaNote}</p>
-            )}
-          </div>
-
           {/* Карта */}
-          <div className="order-3">
+          <div>
             <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5 bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">Мы на карте</h3>
             <LazyFooterMap />
             {/*
@@ -203,9 +176,9 @@ export default function Footer() {
         {/* Bottom */}
         <div className="mt-10 pt-6 border-t border-[#1e1e1e] flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="GS Academy" width={120} height={40} quality={60} className="h-7 w-auto object-contain" />
+            <Image src="/logo.png" alt="GS academy" width={120} height={40} quality={60} className="h-7 w-auto object-contain" />
             <p className="text-gray-500 text-xs">
-              © {new Date().getFullYear()} GSAcademy. Все права защищены.
+              © {new Date().getFullYear()} GS academy. Все права защищены.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 justify-center">
@@ -222,7 +195,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-    <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
-import { Check, ArrowLeft } from "lucide-react";
+import { Check, ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import Image from "next/image";
 import Pricing from "./Pricing";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import directionsJson from "@/data/directions.json";
 import Reveal from "./Reveal";
 import { yearsInPerm } from "@/lib/academy";
 import LeadModal from "./LeadModal";
@@ -48,6 +50,12 @@ export default function DirectionPage({
   accent = "#3B82F6",
 }: DirectionPageProps) {
   const [modalOpen, setModalOpen] = useState(false);
+  const pathname = usePathname();
+  // Соседние направления — из того же data/directions.json, что карточки на
+  // главной: добавили направление в админке — ссылка появилась и здесь.
+  const otherDirections = directionsJson.filter((d) => `/${d.slug}` !== pathname);
+  // Город теперь в h1; жетон с тем же «в Перми» над ним только повторял бы его.
+  const showBadge = subtitle.trim().toLowerCase() !== "в перми";
   return (
     <>
       {/* Hero */}
@@ -94,21 +102,24 @@ export default function DirectionPage({
 
           <div className="max-w-xl lg:max-w-2xl">
             {/* Badge */}
-            <div className="hero-fade inline-flex items-center gap-2 mb-6">
-              <span
-                className="px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-[0.2em] border"
-                style={{ color: accent, borderColor: `${accent}50`, background: `${accent}12` }}
-              >
-                {subtitle}
-              </span>
-            </div>
+            {showBadge && (
+              <div className="hero-fade inline-flex items-center gap-2 mb-6">
+                <span
+                  className="px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-[0.2em] border"
+                  style={{ color: accent, borderColor: `${accent}50`, background: `${accent}12` }}
+                >
+                  {subtitle}
+                </span>
+              </div>
+            )}
 
             {/* Title */}
             <h1
               className="hero-slide text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-4 leading-[0.95] tracking-tight"
               style={{ animationDelay: "0.1s" }}
             >
-              {title}
+              {title}{" "}
+              <span className="block text-3xl sm:text-4xl lg:text-5xl text-gray-400 font-bold mt-2">в Перми</span>
             </h1>
 
             {/* Tagline */}
@@ -256,6 +267,41 @@ export default function DirectionPage({
       </section>
 
       <Pricing />
+
+      {/* Другие направления: внутренние ссылки между страницами направлений.
+          Раньше отсюда вели только «На главную» и якоря — вес между /bjj,
+          /mma, /boxing и /grappling не передавался. */}
+      <section className="py-16 bg-[#0a0a0a] border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-6">Другие направления</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {otherDirections.map((d) => (
+              <li key={d.slug}>
+                <Link
+                  href={`/${d.slug}`}
+                  className="group flex items-center justify-between gap-3 bg-[#0d0d0d] border border-[#1a1a1a] hover:border-white/20 rounded-xl px-5 py-4 text-gray-200 hover:text-white transition-colors"
+                >
+                  <span className="font-semibold text-sm">{d.title} в Перми</span>
+                  <ArrowRight size={15} className="shrink-0 text-gray-500 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/schedule"
+                className="group flex items-center justify-between gap-3 bg-[#0d0d0d] border border-[#1a1a1a] hover:border-white/20 rounded-xl px-5 py-4 text-gray-200 hover:text-white transition-colors"
+              >
+                <span className="flex items-center gap-2 font-semibold text-sm">
+                  <CalendarDays size={15} className="shrink-0" style={{ color: accent }} />
+                  Расписание тренировок
+                </span>
+                <ArrowRight size={15} className="shrink-0 text-gray-500 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <LeadModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );

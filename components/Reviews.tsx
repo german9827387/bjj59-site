@@ -7,6 +7,7 @@ import Image from "next/image";
 import reviewsJson from "@/data/reviews.json";
 import settingsJson from "@/data/settings.json";
 import Reveal from "./Reveal";
+import YandexReviewsWidget, { YANDEX_REVIEWS_WIDGET_ON } from "./YandexReviewsWidget";
 
 const reviews = reviewsJson;
 
@@ -85,8 +86,7 @@ export default function Reviews() {
 
   const handleNext = useCallback(() => { next(); setAutoPlay(false); }, [next]);
   const handlePrev = useCallback(() => { prev(); setAutoPlay(false); }, [prev]);
-  const handleDot = useCallback((i: number) => { goTo(i, i > active ? "left" : "right"); setAutoPlay(false); }, [active, goTo]);
-
+  
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -124,7 +124,7 @@ export default function Reviews() {
           <h2 className="text-3xl sm:text-5xl font-black text-white mt-2">
             Отзывы о{" "}
             <span className="bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">
-              GSAcademy
+              GS academy
             </span>
           </h2>
 
@@ -132,7 +132,7 @@ export default function Reviews() {
           <div className="flex items-center justify-center gap-6 mt-8">
             {/* Иконка слева */}
             <div className="hidden sm:flex w-14 h-14 rounded-2xl overflow-hidden border border-white/10 bg-white/5 items-center justify-center shrink-0">
-              <Image src="/gs-icon.png" alt="GS Academy" width={40} height={40} className="object-contain" loading="lazy" />
+              <Image src="/gs-icon.png" alt="GS academy" width={40} height={40} className="object-contain" loading="lazy" />
             </div>
             <div className="w-px h-16 bg-[#1e1e1e] hidden sm:block" />
             <div className="text-right">
@@ -143,7 +143,7 @@ export default function Reviews() {
             <div className="text-left">
               <Stars count={5} size={22} />
               <div className="text-gray-400 text-sm mt-1.5">
-                <span className="text-white font-bold">88</span> отзывов
+                <span className="text-white font-bold">{settingsJson.contacts.reviewsCount}</span> отзывов
               </div>
             </div>
           </div>
@@ -213,6 +213,9 @@ export default function Reviews() {
           </div>
         </Reveal>
 
+        {/* ── Превью: виджет Яндекс Карт над нашими отзывами (по умолчанию выключен) ── */}
+        {YANDEX_REVIEWS_WIDGET_ON && <YandexReviewsWidget />}
+
         {/* ── Desktop grid ── */}
         <div className="hidden md:grid grid-cols-3 gap-4 mb-6">
           {visibleReviews.map((review, i) => (
@@ -241,7 +244,7 @@ export default function Reviews() {
 
                 <Stars count={review.rating} size={13} />
 
-                <p className="text-gray-400 group-hover:text-gray-300 text-sm leading-relaxed mt-4 flex-grow transition-colors duration-300">
+                <p className="whitespace-pre-line text-gray-400 group-hover:text-gray-300 text-sm leading-relaxed mt-4 flex-grow transition-colors duration-300">
                   {review.text}
                 </p>
 
@@ -308,7 +311,7 @@ export default function Reviews() {
                 &ldquo;
               </div>
               <Stars count={reviews[active].rating} size={13} />
-              <p className="text-gray-300 text-sm leading-relaxed mt-4 mb-5">
+              <p className="whitespace-pre-line text-gray-300 text-sm leading-relaxed mt-4 mb-5">
                 {reviews[active].text}
               </p>
               <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
@@ -328,15 +331,8 @@ export default function Reviews() {
             <button onClick={handlePrev} aria-label="Предыдущий отзыв" className="p-2 rounded-md border border-white/[0.08] text-gray-500 hover:text-white hover:border-blue-500/40 transition-all">
               <ChevronLeft size={16} />
             </button>
-            <div className="flex gap-2">
-              {reviews.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => handleDot(i)}
-                  aria-label={`Отзыв ${i + 1}`}
-                  className={`rounded-md transition-all duration-300 ${i === active ? "w-5 h-2 bg-blue-500" : "w-2 h-2 bg-[#333]"}`}
-                />
-              ))}
+            <div className="min-w-[4.5rem] text-center text-sm font-semibold tabular-nums text-gray-400" aria-live="polite">
+              <span className="text-white">{active + 1}</span> / {reviews.length}
             </div>
             <button onClick={handleNext} aria-label="Следующий отзыв" className="p-2 rounded-md border border-white/[0.08] text-gray-500 hover:text-white hover:border-blue-500/40 transition-all">
               <ChevronRight size={16} />

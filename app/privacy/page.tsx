@@ -3,9 +3,10 @@ import LegalPage, { OperatorRequisites } from "@/components/LegalPage";
 import { OPERATOR, PROCESSORS } from "@/lib/legal";
 
 export const metadata: Metadata = {
-  title: "Политика конфиденциальности | GSAcademy",
-  description: "Политика обработки персональных данных на сайте bjj59.ru — GSAcademy, Пермь.",
+  title: "Политика конфиденциальности | GS academy",
+  description: "Политика обработки персональных данных на сайте bjj59.ru — GS academy, Пермь.",
   robots: { index: false },
+  alternates: { canonical: "https://www.bjj59.ru/privacy" },
 };
 
 export default function PrivacyPage() {

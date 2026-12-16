@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "ММА в Перми | GSAcademy — Смешанные единоборства",
+  title: "ММА в Перми | GS academy — Смешанные единоборства",
   description:
-    "Смешанные единоборства ММА в Перми — GSAcademy. Бокс, борьба, BJJ, муай-тай в одном. Первое занятие бесплатно!",
+    "Смешанные единоборства ММА в Перми — GS academy. Бокс, борьба, BJJ, муай-тай в одном. Первое занятие бесплатно!",
   keywords: [
     "ММА Пермь",
     "смешанные единоборства Пермь",
@@ -12,29 +12,29 @@ export const metadata: Metadata = {
     "секция ММА Пермь",
     "ММА для взрослых Пермь",
     "ММА для детей Пермь",
-    "GSAcademy ММА",
+    "GS academy ММА",
   ],
   alternates: { canonical: "https://www.bjj59.ru/mma" },
   openGraph: {
-    title: "ММА в Перми | GSAcademy — Смешанные единоборства",
+    title: "ММА в Перми | GS academy — Смешанные единоборства",
     description:
       "Смешанные единоборства ММА в Перми. Бокс, борьба, BJJ, муай-тай в одном зале. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/mma",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
     images: [
       {
         url: "/mma-photo.jpg",
-        width: 1200,
-        height: 630,
-        alt: "ММА в Перми — GSAcademy",
+        width: 900,
+        height: 562,
+        alt: "ММА в Перми — GS academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ММА в Перми | GSAcademy — Смешанные единоборства",
+    title: "ММА в Перми | GS academy — Смешанные единоборства",
     description: "Смешанные единоборства ММА в Перми. Первое занятие бесплатно!",
     images: ["/mma-photo.jpg"],
   },

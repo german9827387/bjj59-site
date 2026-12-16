@@ -107,7 +107,7 @@ export default function GiftCertificate() {
               </span>
             </h1>
             <p className="text-gray-400 text-base sm:text-lg mt-5 leading-relaxed">
-              Сертификат на тренировки в GSAcademy — джиу-джитсу, борьба, бокс, ММА.
+              Сертификат на тренировки в GS academy — джиу-джитсу, борьба, бокс, ММА.
               Оформим за 15 минут и пришлём в мессенджер: успеете подарить хоть сегодня вечером.
             </p>
 
@@ -136,7 +136,7 @@ export default function GiftCertificate() {
               <div className="relative rounded-2xl overflow-hidden ring-1 ring-white/12 shadow-2xl shadow-blue-950/70 rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
                 <Image
                   src="/gift-sample.jpg"
-                  alt="Подарочный сертификат GSAcademy — так он выглядит"
+                  alt="Подарочный сертификат GS academy — так он выглядит"
                   width={1400}
                   height={875}
                   priority

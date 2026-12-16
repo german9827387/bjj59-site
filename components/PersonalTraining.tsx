@@ -7,10 +7,12 @@ import {
   personalReasons,
   personalFormats,
   formatPrice,
-  minPerPerson,
+  personalPriceLine,
 } from "@/lib/personal";
 import PlanRow from "./PersonalPlanRow";
 import { reachGoalOnce } from "@/lib/lead-utils";
+
+const price = personalPriceLine();
 
 export default function PersonalTraining() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -51,9 +53,14 @@ export default function PersonalTraining() {
               <p className="text-center">
                 <span className="text-gray-400 text-sm">от </span>
                 <span className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text align-middle">
-                  {formatPrice(minPerPerson())} ₽
+                  {formatPrice(price.solo)} ₽
                 </span>
-                <span className="text-gray-400 text-sm"> с человека за тренировку</span>
+                <span className="text-gray-400 text-sm"> за занятие</span>
+                {price.pair > 0 && (
+                  <span className="block text-gray-400 text-sm mt-1">
+                    вдвоём — от <span className="text-white font-bold">{formatPrice(price.pair)} ₽</span> с человека
+                  </span>
+                )}
               </p>
               <button
                 type="button"

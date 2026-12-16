@@ -3,9 +3,10 @@ import LegalPage, { OperatorRequisites } from "@/components/LegalPage";
 import { OPERATOR } from "@/lib/legal";
 
 export const metadata: Metadata = {
-  title: "Публичная оферта | GSAcademy",
-  description: "Публичная оферта GSAcademy на оказание физкультурно-оздоровительных услуг в Перми.",
+  title: "Публичная оферта | GS academy",
+  description: "Публичная оферта GS academy на оказание физкультурно-оздоровительных услуг в Перми.",
   robots: { index: false },
+  alternates: { canonical: "https://www.bjj59.ru/offer" },
 };
 
 export default function OfferPage() {

@@ -41,6 +41,44 @@ const faqs = [
   },
 ];
 
+/**
+ * Вопросы взрослых новичков 30+/40+ — отдельный блок на главной.
+ *
+ * Тексты без фактов о клубе, которых нет в data/*.json: ни цифр, ни регалий.
+ * Опора только на то, что уже обещано на сайте (бесплатное первое занятие,
+ * экипировка на месте, группа под возраст и уровень — data/pricing.json и
+ * data/settings.json); остальное — общие формулировки.
+ */
+const adultFaqs = [
+  {
+    q: "Мне 40, не поздно начать?",
+    a: "Не поздно. Единоборствами начинают заниматься и в 30, и в 40, и позже — для здоровья, формы и уверенности в себе, а не ради турниров. Группу подберём под ваш возраст и уровень, темп нагрузки тренер подстроит под вас.",
+    tag: "30+ / 40+",
+  },
+  {
+    q: "Как проходит первое занятие?",
+    a: "Первое занятие бесплатное. Вы знакомитесь с тренером, он показывает базовые движения и смотрит, какая группа подойдёт. Нагрузку даём посильную: если устали — можно сделать паузу, это нормально.",
+    tag: "Первый раз",
+  },
+  {
+    q: "Как берегут от травм?",
+    a: "Новичка не ставят сразу в жёсткие схватки: сначала техника и умение безопасно падать, нагрузка растёт постепенно. Перед тренировкой расскажите тренеру о старых травмах и ограничениях — он подберёт упражнения. При хронических заболеваниях сначала посоветуйтесь с врачом.",
+    tag: "Безопасность",
+  },
+  {
+    q: "Что взять с собой?",
+    a: "Удобную спортивную одежду и воду. Экипировку на первое занятие дадим на месте — покупать заранее ничего не нужно.",
+    tag: "Первый раз",
+  },
+  {
+    q: "Нужна ли физподготовка?",
+    a: "Нет. Физическая форма приходит с тренировками, а не нужна до них. Начнёте в своём темпе, а тренер подскажет облегчённый вариант упражнения, если пока тяжело.",
+    tag: "Новичкам",
+  },
+];
+
+type FaqVariant = "general" | "adults";
+
 const TAG_COLORS: Record<string, string> = {
   "Новичкам":    "bg-blue-500/10 text-blue-400 border-blue-500/20",
   "Детям":       "bg-blue-500/10 text-blue-400 border-blue-500/20",
@@ -49,10 +87,20 @@ const TAG_COLORS: Record<string, string> = {
   "Первый раз":  "bg-blue-500/10 text-blue-400 border-blue-500/20",
   "Семьям":      "bg-blue-500/10 text-blue-400 border-blue-500/20",
   "Персонально": "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  "30+ / 40+":   "bg-blue-500/10 text-blue-400 border-blue-500/20",
 };
 
-export default function FAQ() {
+/**
+ * Один компонент на оба блока вопросов: вёрстка аккордеона общая.
+ *
+ * Разметка FAQPage выводится один раз — в общем блоке, и в неё входят вопросы
+ * обоих блоков: два FAQPage на одной странице поисковики считают ошибкой
+ * разметки. Оба блока стоят только на главной (app/page.tsx).
+ */
+export default function FAQ({ variant = "general" }: { variant?: FaqVariant }) {
   const [open, setOpen] = useState<number | null>(null);
+  const items = variant === "adults" ? adultFaqs : faqs;
+  const isAdults = variant === "adults";
 
   return (
     <section className="relative py-20 lg:py-28 bg-[#0d1525] overflow-hidden">
@@ -65,23 +113,25 @@ export default function FAQ() {
         <Reveal>
           <div className="text-center mb-14">
             <span className="inline-block text-[#3B82F6] text-xs font-semibold uppercase tracking-widest border border-blue-500/20 bg-blue-500/5 rounded-md px-4 py-1.5 mb-4">
-              Отвечаем честно
+              {isAdults ? "Для взрослых новичков 30+ / 40+" : "Отвечаем честно"}
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-white mt-2">
-              Частые{" "}
+              {isAdults ? "Начать во взрослом возрасте" : "Частые"}{" "}
               <span className="bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">
-                вопросы
+                {isAdults ? "— нормально" : "вопросы"}
               </span>
             </h2>
             <p className="text-gray-400 mt-4 max-w-lg mx-auto">
-              Не нашли ответ? Напишите в Telegram — ответим за несколько минут
+              {isAdults
+                ? "Что обычно спрашивают те, кто приходит на ковёр впервые после\u00a030"
+                : "Не нашли ответ? Напишите в Telegram — ответим за несколько минут"}
             </p>
           </div>
         </Reveal>
 
         {/* Two-column grid on desktop */}
         <div className="border-t border-white/[0.07] sm:border-0 grid sm:grid-cols-2 sm:gap-3">
-          {faqs.map((faq, i) => {
+          {items.map((faq, i) => {
             const isOpen = open === i;
             return (
               <Reveal key={i} delay={i * 40}>
@@ -127,13 +177,14 @@ export default function FAQ() {
           })}
         </div>
       </div>
+      {!isAdults && (
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            "mainEntity": faqs.map((faq) => ({
+            "mainEntity": [...faqs, ...adultFaqs].map((faq) => ({
               "@type": "Question",
               "name": faq.q,
               "acceptedAnswer": {
@@ -144,6 +195,7 @@ export default function FAQ() {
           }),
         }}
       />
+      )}
     </section>
   );
 }

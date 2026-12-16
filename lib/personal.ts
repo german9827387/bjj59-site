@@ -44,10 +44,25 @@ export function savingPercent(plan: PersonalPlan, format: PersonalFormat): numbe
   return Math.round((1 - perSession(plan) / base) * 100);
 }
 
-/** Минимальная цена за занятие на человека по всем форматам — число для витрины. */
-export function minPerPerson(): number {
-  const all = personalFormats.flatMap((f) => f.plans.map((p) => perPerson(p, f)));
-  return Math.min(...all);
+/** Минимальная цена за занятие на человека среди форматов, прошедших фильтр. */
+function minPerPersonWhere(pick: (f: PersonalFormat) => boolean): number {
+  const all = personalFormats.filter(pick).flatMap((f) => f.plans.map((p) => perPerson(p, f)));
+  return all.length ? Math.min(...all) : 0;
+}
+
+/**
+ * Витринная строка «от 1 600 ₽ за занятие · вдвоём — от 900 ₽ с человека».
+ *
+ * Одна цифра «от 900» была нечестной: это цена сплита на двоих, а человек
+ * читал её как цену своего занятия. Поэтому витрина показывает обе: минимум
+ * один на один и минимум с человека в паре. Обе считаются из
+ * data/personal.json — поменяли цены, строка пересчиталась сама.
+ */
+export function personalPriceLine(): { solo: number; pair: number } {
+  return {
+    solo: minPerPersonWhere((f) => f.people <= 1),
+    pair: minPerPersonWhere((f) => f.people > 1),
+  };
 }
 
 /** 14000 → «14 000». Без Intl, чтобы сервер и клиент дали одинаковый результат. */

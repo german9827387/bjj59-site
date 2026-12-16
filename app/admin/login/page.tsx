@@ -40,7 +40,7 @@ export default function AdminLogin() {
           </div>
         </div>
         <h1 className="text-white text-2xl font-black text-center mb-1">Админ панель</h1>
-        <p className="text-gray-500 text-sm text-center mb-8">GSAcademy · bjj59.ru</p>
+        <p className="text-gray-500 text-sm text-center mb-8">GS academy · bjj59.ru</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="relative">

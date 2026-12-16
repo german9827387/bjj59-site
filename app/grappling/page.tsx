@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "Грэпплинг в Перми | GSAcademy",
+  title: "Грэпплинг в Перми | GS academy",
   description:
-    "Секция грэпплинга в Перми — GSAcademy. Борьба без ударов для детей и взрослых. Первое занятие бесплатно!",
+    "Секция грэпплинга в Перми — GS academy. Борьба без ударов для детей и взрослых. Первое занятие бесплатно!",
   keywords: [
     "грэпплинг Пермь",
     "grappling Пермь",
@@ -12,29 +12,29 @@ export const metadata: Metadata = {
     "борьба без ударов Пермь",
     "грэпплинг для детей Пермь",
     "грэпплинг для взрослых Пермь",
-    "GSAcademy грэпплинг",
+    "GS academy грэпплинг",
   ],
   alternates: { canonical: "https://www.bjj59.ru/grappling" },
   openGraph: {
-    title: "Грэпплинг в Перми | GSAcademy",
+    title: "Грэпплинг в Перми | GS academy",
     description:
       "Секция грэпплинга в Перми. Борьба без ударов — техника и стратегия. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/grappling",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
     images: [
       {
         url: "/grappling.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Грэпплинг в Перми — GSAcademy",
+        width: 1280,
+        height: 853,
+        alt: "Грэпплинг в Перми — GS academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Грэпплинг в Перми | GSAcademy",
+    title: "Грэпплинг в Перми | GS academy",
     description: "Секция грэпплинга в Перми. Первое занятие бесплатно!",
     images: ["/grappling.jpg"],
   },

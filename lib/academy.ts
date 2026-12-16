@@ -11,3 +11,12 @@ export const FOUNDED_YEAR = 2012;
 export function yearsInPerm(now: Date = new Date()): number {
   return now.getFullYear() - FOUNDED_YEAR;
 }
+
+/**
+ * Число для плашки статистики: «лет в Перми» считается от года открытия, а не
+ * берётся из настроек, остальные цифры редактируются в админке. Общий для
+ * первого экрана и финального оффера, чтобы цифры не разъехались.
+ */
+export function statTarget(stat: { target: number; label: string }): number {
+  return /лет/i.test(stat.label) ? yearsInPerm() : stat.target;
+}

@@ -6,13 +6,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Reveal from "./Reveal";
 
 const photos = [
-  { src: "/gym1.jpg", alt: "Зал BGS Academy — вид 1",  objPos: "center center" },
-  { src: "/gym2.jpg", alt: "Зал BGS Academy — вид 2",  objPos: "center bottom" },
-  { src: "/gym3.jpg", alt: "Зал BGS Academy — вид 3",  objPos: "center center" },
-  { src: "/gym4.jpg", alt: "Зал BGS Academy — вид 4",  objPos: "center center" },
-  { src: "/gym5.jpg", alt: "Зал BGS Academy — вид 5",  objPos: "center center" },
-  { src: "/gym6.jpg", alt: "Зал BGS Academy — вид 6",  objPos: "center center" },
-  { src: "/gym7.jpg", alt: "Зал BGS Academy — вид 7",  objPos: "center center" },
+  { src: "/gym1.jpg", alt: "Зал GS academy в Перми — вид 1",  objPos: "center center" },
+  { src: "/gym2.jpg", alt: "Зал GS academy в Перми — вид 2",  objPos: "center bottom" },
+  { src: "/gym3.jpg", alt: "Зал GS academy в Перми — вид 3",  objPos: "center center" },
+  { src: "/gym4.jpg", alt: "Зал GS academy в Перми — вид 4",  objPos: "center center" },
+  { src: "/gym5.jpg", alt: "Зал GS academy в Перми — вид 5",  objPos: "center center" },
+  { src: "/gym6.jpg", alt: "Зал GS academy в Перми — вид 6",  objPos: "center center" },
+  { src: "/gym7.jpg", alt: "Зал GS academy в Перми — вид 7",  objPos: "center center" },
 ];
 
 function GymPhoto({ photo, className = "", delay = 0 }: { photo: { src: string; alt: string; objPos?: string }; className?: string; delay?: number }) {

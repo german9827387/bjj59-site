@@ -1,34 +1,8 @@
 import React from "react";
 import { Clock, MapPin, CalendarDays } from "lucide-react";
 
-interface ScheduleClass {
-  id: string;
-  title: string;
-  instructor: string;
-  startTime: string;
-  endTime: string;
-  date: string;
-  type: string;
-  location: string;
-}
-
-interface DaySlot {
-  title: string;
-  instructor: string;
-  startTime: string;
-  endTime: string;
-  type: string;
-  location: string;
-}
-
-// Цвет карточки — по направлению (из названия)
-function getDirection(title: string): "bjj" | "boxing" | "mma" {
-  const t = title.toLowerCase();
-  if (t.includes("бокс")) return "boxing";
-  if (t.includes("мма") || t.includes("mma")) return "mma";
-  return "bjj";
-}
-
+// Данные и разбор расписания — общие с блоком «Ближайшие тренировки» на главной.
+import { getDirection, getWeeklySchedule } from "@/lib/schedule";
 
 const DIR_STYLES: Record<string, React.CSSProperties> = {
   bjj:    { background: "rgba(30,90,200,0.35)",  borderColor: "rgba(96,165,250,0.7)",  color: "#dbeafe" },
@@ -54,67 +28,25 @@ const DAYS = [
   { label: "Суббота", day: 6 },
 ];
 
-async function getWeeklySchedule(): Promise<Record<number, DaySlot[]>> {
-  try {
-    const res = await fetch("https://g-sacademy.vercel.app/api/schedule", {
-      next: { revalidate: 86400 },
-    });
-    if (!res.ok) return {};
-    const data: { classes: ScheduleClass[] } = await res.json();
-
-    const grouped: Record<number, Map<string, DaySlot>> = {};
-
-    for (const cls of data.classes) {
-      const date = new Date(cls.date);
-      const dayOfWeek = date.getDay(); // 0=Sun
-      if (dayOfWeek === 0) continue; // skip Sunday
-
-      if (!grouped[dayOfWeek]) grouped[dayOfWeek] = new Map();
-
-      const key = `${cls.startTime}-${cls.title.trim()}-${cls.instructor.trim()}`;
-      if (!grouped[dayOfWeek].has(key)) {
-        grouped[dayOfWeek].set(key, {
-          title: cls.title.trim(),
-          instructor: cls.instructor.trim(),
-          startTime: cls.startTime,
-          endTime: cls.endTime,
-          type: cls.type,
-          location: cls.location,
-        });
-      }
-    }
-
-    const result: Record<number, DaySlot[]> = {};
-    for (const [day, map] of Object.entries(grouped)) {
-      result[Number(day)] = Array.from(map.values()).sort((a, b) =>
-        a.startTime.localeCompare(b.startTime)
-      );
-    }
-    return result;
-  } catch {
-    return {};
-  }
-}
-
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Расписание тренировок | GSAcademy Пермь",
-  description: "Расписание тренировок по BJJ, ММА, боксу и грэпплингу в GSAcademy. Пермь, ул. Аркадия Гайдара 8б.",
-  keywords: ["расписание тренировок Пермь", "BJJ расписание", "ММА расписание", "бокс расписание Пермь", "GSAcademy расписание"],
+  title: "Расписание тренировок | GS academy Пермь",
+  description: "Расписание тренировок по BJJ, ММА, боксу и грэпплингу в GS academy. Пермь, ул. Аркадия Гайдара 8б.",
+  keywords: ["расписание тренировок Пермь", "BJJ расписание", "ММА расписание", "бокс расписание Пермь", "GS academy расписание"],
   alternates: { canonical: "https://www.bjj59.ru/schedule" },
   openGraph: {
-    title: "Расписание тренировок | GSAcademy Пермь",
+    title: "Расписание тренировок | GS academy Пермь",
     description: "Расписание занятий по единоборствам в Перми. BJJ, ММА, бокс, грэпплинг.",
     url: "https://www.bjj59.ru/schedule",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
-    images: [{ url: "/hero-poster.jpg", width: 1280, height: 720, alt: "Расписание GSAcademy" }],
+    images: [{ url: "/hero-poster.jpg", width: 1280, height: 720, alt: "Расписание GS academy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Расписание тренировок | GSAcademy Пермь",
+    title: "Расписание тренировок | GS academy Пермь",
     description: "Расписание занятий по единоборствам в Перми.",
     images: ["/hero-poster.jpg"],
   },
@@ -143,7 +75,7 @@ export default async function SchedulePage() {
           <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-md px-4 py-2 mb-6">
             <CalendarDays className="w-4 h-4 text-blue-400" />
             <span className="text-blue-400 text-xs font-medium tracking-widest">
-              GSacademy
+              GS academy
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight">

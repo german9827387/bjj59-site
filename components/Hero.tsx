@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import settingsJson from "@/data/settings.json";
 import LeadModal from "./LeadModal";
 import { TG_URL, MAX_URL } from "@/lib/contacts";
-import { yearsInPerm } from "@/lib/academy";
+import { statTarget } from "@/lib/academy";
 
 
 const { hero } = settingsJson;
@@ -37,15 +37,6 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
   return <span ref={ref} suppressHydrationWarning>{display}{suffix}</span>;
 }
 
-
-/**
- * «Лет в Перми» не берём из настроек — считаем от года открытия, иначе
- * цифру пришлось бы вспоминать и править каждый январь. Остальные счётчики
- * остаются редактируемыми в админке.
- */
-function statTarget(stat: { target: number; label: string }): number {
-  return /лет/i.test(stat.label) ? yearsInPerm() : stat.target;
-}
 
 export default function Hero() {
   /**

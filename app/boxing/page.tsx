@@ -2,38 +2,38 @@ import { Metadata } from "next";
 import DirectionPage from "@/components/DirectionPage";
 
 export const metadata: Metadata = {
-  title: "Бокс в Перми | GSAcademy",
+  title: "Бокс в Перми для детей и взрослых | GS academy",
   description:
-    "Секция бокса в Перми — GSAcademy. Профессиональные тренеры, тренировки для детей и взрослых. Первое занятие бесплатно!",
+    "Секция бокса в Перми — GS academy. Профессиональные тренеры, тренировки для детей и взрослых. Первое занятие бесплатно!",
   keywords: [
     "бокс Пермь",
     "секция бокса Пермь",
     "бокс для детей Пермь",
     "бокс для взрослых Пермь",
     "боксёрская секция Пермь",
-    "GSAcademy бокс",
+    "GS academy бокс",
   ],
   alternates: { canonical: "https://www.bjj59.ru/boxing" },
   openGraph: {
-    title: "Бокс в Перми | GSAcademy",
+    title: "Бокс в Перми для детей и взрослых | GS academy",
     description:
       "Секция бокса в Перми. Профессиональные тренеры, тренировки для детей и взрослых. Первое занятие бесплатно!",
     url: "https://www.bjj59.ru/boxing",
-    siteName: "GSAcademy",
+    siteName: "GS academy",
     locale: "ru_RU",
     type: "website",
     images: [
       {
         url: "/boxing.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Бокс в Перми — GSAcademy",
+        width: 960,
+        height: 1280,
+        alt: "Бокс в Перми — GS academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Бокс в Перми | GSAcademy",
+    title: "Бокс в Перми для детей и взрослых | GS academy",
     description: "Секция бокса в Перми. Первое занятие бесплатно!",
     images: ["/boxing.jpg"],
   },

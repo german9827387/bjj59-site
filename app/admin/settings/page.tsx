@@ -39,7 +39,12 @@ type SiteSettings = {
     reviewsCount: string;
     reviewLinks: Record<string, string>;
   };
+  /** Ключ вне формы (оффер перед подвалом): админка его не редактирует, но обязана вернуть как есть. */
+  finalCta?: unknown;
 };
+
+/** Пунктов-галочек на первом экране: не больше трёх — решение владельца 2026-12-16; три проверены на 390×844. */
+const HERO_OFFER_MAX = 3;
 
 const REVIEW_PLATFORMS = ["Яндекс", "2ГИС", "Google", "ВКонтакте"];
 
@@ -111,6 +116,7 @@ export default function AdminSettings() {
             reviewsCount: String(d.contacts?.reviewsCount ?? ""),
             reviewLinks: d.contacts?.reviewLinks ?? {},
           },
+          finalCta: d.finalCta,
         });
       })
       .catch((e) => setLoadError((e as Error).message));
@@ -196,10 +202,12 @@ export default function AdminSettings() {
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-gray-400 text-xs font-medium">Что обещаем</label>
-              <button onClick={() => patchHero({ offer: [...hero.offer, ""] })} className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1">
-                <Plus size={12} /> Добавить
-              </button>
+              <label className="text-gray-400 text-xs font-medium">Что обещаем (не больше {HERO_OFFER_MAX}: на телефоне кнопка записи должна оставаться на первом экране)</label>
+              {hero.offer.length < HERO_OFFER_MAX && (
+                <button onClick={() => patchHero({ offer: [...hero.offer, ""] })} className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                  <Plus size={12} /> Добавить
+                </button>
+              )}
             </div>
             <div className="space-y-2">
               {hero.offer.map((line, idx) => (
@@ -294,7 +302,7 @@ export default function AdminSettings() {
               <input value={contacts.yandexReviews} onChange={(e) => patchContacts({ yandexReviews: e.target.value })} className="admin-input" placeholder="https://yandex.ru/maps/org/.../reviews/" />
             </Field>
             <Field label="Сколько отзывов" hint="показывается в блоке отзывов">
-              <input value={contacts.reviewsCount} onChange={(e) => patchContacts({ reviewsCount: e.target.value })} className="admin-input" placeholder="88" />
+              <input value={contacts.reviewsCount} onChange={(e) => patchContacts({ reviewsCount: e.target.value })} className="admin-input" placeholder="150+" />
             </Field>
           </div>
 

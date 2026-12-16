@@ -3,9 +3,10 @@ import LegalPage, { OperatorRequisites } from "@/components/LegalPage";
 import { OPERATOR, PROCESSORS } from "@/lib/legal";
 
 export const metadata: Metadata = {
-  title: "Согласие на обработку данных | GSAcademy",
-  description: "Согласие на обработку персональных данных — сайт bjj59.ru, GSAcademy, Пермь.",
+  title: "Согласие на обработку данных | GS academy",
+  description: "Согласие на обработку персональных данных — сайт bjj59.ru, GS academy, Пермь.",
   robots: { index: false },
+  alternates: { canonical: "https://www.bjj59.ru/consent" },
 };
 
 export default function ConsentPage() {
