@@ -108,6 +108,7 @@ const pageLinks = [
   { label: "Для женщин", href: "/dlya-zhenshchin" },
   { label: "Цены", href: "/ceny" },
   { label: "Расписание", href: "/schedule" },
+  { label: "Блог", href: "/blog" },
 ];
 
 const legalLinks = [
