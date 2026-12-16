@@ -10,7 +10,6 @@ const ACCENTS: Record<string, { from: string; to: string }> = {
   mma:       { from: "#3b82f6", to: "#06b6d4" },
   boxing:    { from: "#60a5fa", to: "#3b82f6" },
   grappling: { from: "#3b82f6", to: "#38bdf8" },
-  muaythai:  { from: "#f59e0b", to: "#ef4444" },
 };
 
 function DirectionCard({ d, i }: { d: (typeof directions)[0]; i: number }) {

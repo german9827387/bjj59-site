@@ -28,7 +28,6 @@ const SCROLL_PAGES = new Set([
   "/bjj",
   "/boxing",
   "/mma",
-  "/muaythai",
   "/grappling",
   "/schedule",
   "/gift",

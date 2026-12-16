@@ -161,7 +161,7 @@ export default async function Schedule() {
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-sm bg-orange-500/50 inline-block" />
-            <span className="text-gray-400">Бокс / ММА</span>
+            <span className="text-gray-400">Бокс</span>
           </div>
         </div>
       </div>

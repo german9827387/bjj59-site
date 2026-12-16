@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   experimental: {},
+  async redirects() {
+    return [
+      { source: "/muaythai", destination: "/boxing", permanent: true },
+      { source: "/muaythai/:path*", destination: "/boxing", permanent: true },
+    ];
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

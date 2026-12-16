@@ -32,12 +32,12 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Расписание тренировок | GS academy Пермь",
-  description: "Расписание тренировок по BJJ, ММА, боксу и грэпплингу в GS academy. Пермь, ул. Аркадия Гайдара 8б.",
-  keywords: ["расписание тренировок Пермь", "BJJ расписание", "ММА расписание", "бокс расписание Пермь", "GS academy расписание"],
+  description: "Расписание тренировок по BJJ, боксу и грэпплингу в GS academy. Пермь, ул. Аркадия Гайдара 8б.",
+  keywords: ["расписание тренировок Пермь", "BJJ расписание", "бокс расписание Пермь", "GS academy расписание"],
   alternates: { canonical: "https://www.bjj59.ru/schedule" },
   openGraph: {
     title: "Расписание тренировок | GS academy Пермь",
-    description: "Расписание занятий по единоборствам в Перми. BJJ, ММА, бокс, грэпплинг.",
+    description: "Расписание занятий по единоборствам в Перми. BJJ, бокс, грэпплинг.",
     url: "https://www.bjj59.ru/schedule",
     siteName: "GS academy",
     locale: "ru_RU",
@@ -99,10 +99,6 @@ export default async function SchedulePage() {
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
             style={{ border: "1px solid rgba(251,191,36,0.6)", background: "rgba(140,70,5,0.35)", color: "#fde68a" }}>
             <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#fbbf24" }} />Бокс
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
-            style={{ border: "1px solid rgba(192,132,252,0.6)", background: "rgba(100,30,150,0.30)", color: "#e9d5ff" }}>
-            <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#c084fc" }} />ММА
           </div>
           <span className="mx-1 text-white/10">|</span>
           <span className="text-gray-500 text-xs uppercase tracking-widest mr-1">Формат:</span>
