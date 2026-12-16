@@ -150,7 +150,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-gray-400 text-sm">
                 <Clock size={16} className="text-blue-500 shrink-0" />
-                <span>Пн — Вс, 08:00 — 22:00</span>
+                <span>Пн — Пт, 10:00 — 22:30 · Сб 10:00 — 17:00 · Вс выходной</span>
               </li>
             </ul>
             <div className="mt-4 flex items-center gap-5">

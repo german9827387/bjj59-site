@@ -86,8 +86,9 @@ export default function Contacts() {
                 </div>
                 <div>
                   <h3 className="text-white font-bold mb-1">Часы работы</h3>
-                  <p className="text-gray-400 text-sm">Пн–Пт: <span className="text-white">8:00–22:00</span></p>
-                  <p className="text-gray-400 text-sm">Сб–Вс: <span className="text-white">9:00–20:00</span></p>
+                  <p className="text-gray-400 text-sm">Пн–Пт: <span className="text-white">10:00–22:30</span></p>
+                  <p className="text-gray-400 text-sm">Сб: <span className="text-white">10:00–17:00</span></p>
+                  <p className="text-gray-400 text-sm">Вс: <span className="text-white">выходной</span></p>
                   <a href="/schedule" className="text-[#3B82F6] text-sm hover:underline mt-1 inline-block">Расписание занятий →</a>
                 </div>
               </div>
