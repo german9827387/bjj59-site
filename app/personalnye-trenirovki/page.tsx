@@ -5,6 +5,7 @@ import PlanRow from "@/components/PersonalPlanRow";
 import Reveal from "@/components/Reveal";
 import FinalCta from "@/components/FinalCta";
 import { personalFormats, personalReasons, personalPriceLine, formatPrice } from "@/lib/personal";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/personalnye-trenirovki";
 const price = personalPriceLine();
@@ -102,6 +103,7 @@ export default function PersonalPage() {
 
       <LandingLinks current="/personalnye-trenirovki" />
       <FinalCta source="Персональные (посадочная), оффер перед подвалом" />
+      <BreadcrumbsJsonLd name="Персональные тренировки" path="/personalnye-trenirovki" />
     </>
   );
 }

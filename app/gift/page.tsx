@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import GiftCertificate from "@/components/GiftCertificate";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 export const metadata: Metadata = {
   title: "Подарочный сертификат на тренировки в Перми | GS academy",
@@ -40,5 +41,10 @@ export const metadata: Metadata = {
 };
 
 export default function GiftPage() {
-  return <GiftCertificate />;
+  return (
+    <>
+      <GiftCertificate />
+      <BreadcrumbsJsonLd name="Подарочный сертификат" path="/gift" />
+    </>
+  );
 }

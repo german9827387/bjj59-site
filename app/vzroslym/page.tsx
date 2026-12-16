@@ -4,6 +4,7 @@ import { LandingSchedule } from "@/components/LandingSchedule";
 import FAQ from "@/components/FAQ";
 import Pricing from "@/components/Pricing";
 import FinalCta from "@/components/FinalCta";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/vzroslym";
 const TITLE = "Единоборства для взрослых с нуля в Перми | GS academy";
@@ -85,6 +86,7 @@ export default function AdultsPage() {
       <Pricing strip="personal" />
       <LandingLinks current="/vzroslym" />
       <FinalCta source="Взрослые (посадочная), оффер перед подвалом" />
+      <BreadcrumbsJsonLd name="Взрослым" path="/vzroslym" />
     </>
   );
 }

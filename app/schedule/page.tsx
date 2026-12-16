@@ -29,6 +29,7 @@ const DAYS = [
 ];
 
 import type { Metadata } from "next";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 export const metadata: Metadata = {
   title: "Расписание тренировок | GS academy Пермь",
@@ -56,174 +57,177 @@ export default async function SchedulePage() {
   const schedule = await getWeeklySchedule();
 
   return (
-    <div className="relative min-h-screen bg-[#0d1525] pt-24 pb-20 overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_80%_100%,rgba(6,182,212,0.06),transparent)] pointer-events-none" />
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(#3B82F6 1px, transparent 1px), linear-gradient(90deg, #3B82F6 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+    <>
+      <div className="relative min-h-screen bg-[#0d1525] pt-24 pb-20 overflow-hidden">
+        {/* Background effects */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_80%_100%,rgba(6,182,212,0.06),transparent)] pointer-events-none" />
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(#3B82F6 1px, transparent 1px), linear-gradient(90deg, #3B82F6 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-md px-4 py-2 mb-6">
-            <CalendarDays className="w-4 h-4 text-blue-400" />
-            <span className="text-blue-400 text-xs font-medium tracking-widest">
-              GS academy
-            </span>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-md px-4 py-2 mb-6">
+              <CalendarDays className="w-4 h-4 text-blue-400" />
+              <span className="text-blue-400 text-xs font-medium tracking-widest">
+                GS academy
+              </span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight">
+              Еженедельное{" "}
+              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 text-transparent bg-clip-text">
+                расписание
+              </span>
+            </h1>
+            <p className="text-gray-400 text-lg max-w-xl mx-auto">
+              Выбери удобное время и направление — тренировки проходят каждый день
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight">
-            Еженедельное{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 text-transparent bg-clip-text">
-              расписание
-            </span>
-          </h1>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">
-            Выбери удобное время и направление — тренировки проходят каждый день
-          </p>
-        </div>
 
-        {/* Legend */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-center items-center">
-          <span className="text-gray-500 text-xs uppercase tracking-widest mr-1">Направление:</span>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
-            style={{ border: "1px solid rgba(96,165,250,0.6)", background: "rgba(30,90,200,0.25)", color: "#bfdbfe" }}>
-            <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#60a5fa" }} />Джиу-джитсу
+          {/* Legend */}
+          <div className="flex flex-wrap gap-2 mb-10 justify-center items-center">
+            <span className="text-gray-500 text-xs uppercase tracking-widest mr-1">Направление:</span>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
+              style={{ border: "1px solid rgba(96,165,250,0.6)", background: "rgba(30,90,200,0.25)", color: "#bfdbfe" }}>
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#60a5fa" }} />Джиу-джитсу
+            </div>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
+              style={{ border: "1px solid rgba(251,191,36,0.6)", background: "rgba(140,70,5,0.35)", color: "#fde68a" }}>
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#fbbf24" }} />Бокс
+            </div>
+            <span className="mx-1 text-white/10">|</span>
+            <span className="text-gray-500 text-xs uppercase tracking-widest mr-1">Формат:</span>
+            <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">Gi</span>
+            <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">No-Gi</span>
+            <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">Kids</span>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
-            style={{ border: "1px solid rgba(251,191,36,0.6)", background: "rgba(140,70,5,0.35)", color: "#fde68a" }}>
-            <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#fbbf24" }} />Бокс
-          </div>
-          <span className="mx-1 text-white/10">|</span>
-          <span className="text-gray-500 text-xs uppercase tracking-widest mr-1">Формат:</span>
-          <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">Gi</span>
-          <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">No-Gi</span>
-          <span className="text-xs font-black px-2.5 py-1 rounded-md border border-white/50 bg-white/5 text-white">Kids</span>
-        </div>
 
-        {/* Desktop grid */}
-        <div className="hidden md:grid grid-cols-6 gap-3">
-          {DAYS.map(({ label, day }) => {
-            const classes = schedule[day] || [];
-            return (
-              <div key={day} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
-                <div className="px-3 py-3 text-center border-b border-white/[0.06] bg-gradient-to-r from-blue-500/10 to-cyan-500/5">
-                  <span className="text-white font-bold text-sm tracking-wide">
-                    {label}
-                  </span>
+          {/* Desktop grid */}
+          <div className="hidden md:grid grid-cols-6 gap-3">
+            {DAYS.map(({ label, day }) => {
+              const classes = schedule[day] || [];
+              return (
+                <div key={day} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
+                  <div className="px-3 py-3 text-center border-b border-white/[0.06] bg-gradient-to-r from-blue-500/10 to-cyan-500/5">
+                    <span className="text-white font-bold text-sm tracking-wide">
+                      {label}
+                    </span>
+                  </div>
+                  <div className="p-2 space-y-2">
+                    {classes.length === 0 ? (
+                      <div className="text-center text-gray-600 text-xs py-10">
+                        Выходной
+                      </div>
+                    ) : (
+                      classes.map((cls, i) => (
+                        <div
+                          key={i}
+                          className="rounded-xl border text-xs overflow-hidden"
+                          style={DIR_STYLES[getDirection(cls.title)]}
+                        >
+                          {/* Header: time + badge */}
+                          <div className="flex items-center justify-between px-2.5 pt-2 pb-1.5">
+                            <div className="flex items-center gap-1">
+                              <Clock className="w-3 h-3 flex-shrink-0 opacity-70" />
+                              <span className="font-bold text-[11px]">{cls.startTime}–{cls.endTime}</span>
+                            </div>
+                            {TYPE_BADGE[cls.type] && (
+                              <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${BADGE_CLS}`}>
+                                {TYPE_BADGE[cls.type].label}
+                              </span>
+                            )}
+                          </div>
+                          {/* Body */}
+                          <div className="px-2.5 pb-2.5">
+                            <div className="font-bold leading-tight mb-1">{cls.title}</div>
+                            <div className="opacity-60 text-[10px]">{cls.instructor}</div>
+                            <div className="flex items-center gap-1 opacity-50 mt-0.5">
+                              <MapPin className="w-3 h-3 flex-shrink-0" />
+                              <span className="truncate text-[10px]">{cls.location}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
-                <div className="p-2 space-y-2">
+              );
+            })}
+          </div>
+
+          {/* Mobile list */}
+          <div className="md:hidden space-y-4">
+            {DAYS.map(({ label, day }) => {
+              const classes = schedule[day] || [];
+              return (
+                <div key={day} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
+                  <div className="px-4 py-3 border-b border-white/[0.06] bg-gradient-to-r from-blue-500/10 to-cyan-500/5">
+                    <span className="text-white font-bold tracking-wide">{label}</span>
+                  </div>
                   {classes.length === 0 ? (
-                    <div className="text-center text-gray-600 text-xs py-10">
+                    <div className="text-center text-gray-600 text-sm py-6">
                       Выходной
                     </div>
                   ) : (
-                    classes.map((cls, i) => (
-                      <div
-                        key={i}
-                        className="rounded-xl border text-xs overflow-hidden"
-                        style={DIR_STYLES[getDirection(cls.title)]}
-                      >
-                        {/* Header: time + badge */}
-                        <div className="flex items-center justify-between px-2.5 pt-2 pb-1.5">
-                          <div className="flex items-center gap-1">
-                            <Clock className="w-3 h-3 flex-shrink-0 opacity-70" />
-                            <span className="font-bold text-[11px]">{cls.startTime}–{cls.endTime}</span>
+                    <div className="p-3 grid grid-cols-2 gap-2">
+                      {classes.map((cls, i) => (
+                        <div
+                          key={i}
+                          className="rounded-xl border text-xs overflow-hidden"
+                          style={DIR_STYLES[getDirection(cls.title)]}
+                        >
+                          {/* Header: time + badge */}
+                          <div className="flex items-center justify-between px-3 pt-2.5 pb-1.5">
+                            <div className="flex items-center gap-1">
+                              <Clock className="w-3 h-3 flex-shrink-0 opacity-70" />
+                              <span className="font-bold text-[11px]">{cls.startTime}–{cls.endTime}</span>
+                            </div>
+                            {TYPE_BADGE[cls.type] && (
+                              <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${BADGE_CLS}`}>
+                                {TYPE_BADGE[cls.type].label}
+                              </span>
+                            )}
                           </div>
-                          {TYPE_BADGE[cls.type] && (
-                            <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${BADGE_CLS}`}>
-                              {TYPE_BADGE[cls.type].label}
-                            </span>
-                          )}
-                        </div>
-                        {/* Body */}
-                        <div className="px-2.5 pb-2.5">
-                          <div className="font-bold leading-tight mb-1">{cls.title}</div>
-                          <div className="opacity-60 text-[10px]">{cls.instructor}</div>
-                          <div className="flex items-center gap-1 opacity-50 mt-0.5">
-                            <MapPin className="w-3 h-3 flex-shrink-0" />
-                            <span className="truncate text-[10px]">{cls.location}</span>
+                          {/* Body */}
+                          <div className="px-3 pb-3">
+                            <div className="font-bold leading-tight mb-1">{cls.title}</div>
+                            <div className="opacity-60 text-[10px]">{cls.instructor}</div>
+                            <div className="flex items-center gap-1 opacity-50 mt-0.5">
+                              <MapPin className="w-3 h-3 flex-shrink-0" />
+                              <span className="truncate text-[10px]">{cls.location}</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))
+                      ))}
+                    </div>
                   )}
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
 
-        {/* Mobile list */}
-        <div className="md:hidden space-y-4">
-          {DAYS.map(({ label, day }) => {
-            const classes = schedule[day] || [];
-            return (
-              <div key={day} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
-                <div className="px-4 py-3 border-b border-white/[0.06] bg-gradient-to-r from-blue-500/10 to-cyan-500/5">
-                  <span className="text-white font-bold tracking-wide">{label}</span>
-                </div>
-                {classes.length === 0 ? (
-                  <div className="text-center text-gray-600 text-sm py-6">
-                    Выходной
-                  </div>
-                ) : (
-                  <div className="p-3 grid grid-cols-2 gap-2">
-                    {classes.map((cls, i) => (
-                      <div
-                        key={i}
-                        className="rounded-xl border text-xs overflow-hidden"
-                        style={DIR_STYLES[getDirection(cls.title)]}
-                      >
-                        {/* Header: time + badge */}
-                        <div className="flex items-center justify-between px-3 pt-2.5 pb-1.5">
-                          <div className="flex items-center gap-1">
-                            <Clock className="w-3 h-3 flex-shrink-0 opacity-70" />
-                            <span className="font-bold text-[11px]">{cls.startTime}–{cls.endTime}</span>
-                          </div>
-                          {TYPE_BADGE[cls.type] && (
-                            <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${BADGE_CLS}`}>
-                              {TYPE_BADGE[cls.type].label}
-                            </span>
-                          )}
-                        </div>
-                        {/* Body */}
-                        <div className="px-3 pb-3">
-                          <div className="font-bold leading-tight mb-1">{cls.title}</div>
-                          <div className="opacity-60 text-[10px]">{cls.instructor}</div>
-                          <div className="flex items-center gap-1 opacity-50 mt-0.5">
-                            <MapPin className="w-3 h-3 flex-shrink-0" />
-                            <span className="truncate text-[10px]">{cls.location}</span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* CTA */}
-        <div className="mt-14 text-center">
-          <p className="text-gray-400 mb-5 text-base">Не нашли подходящее время? Напишите нам — подберём удобный вариант</p>
-          <a
-            href={`https://t.me/GSAcademy59?text=${encodeURIComponent('Здравствуйте! Хочу записаться на тренировку, помогите выбрать время')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black py-3.5 px-10 rounded-md text-base hover:opacity-90 transition-all hover:scale-105 shadow-2xl shadow-blue-500/30"
-          >
-            Записаться на тренировку
-          </a>
+          {/* CTA */}
+          <div className="mt-14 text-center">
+            <p className="text-gray-400 mb-5 text-base">Не нашли подходящее время? Напишите нам — подберём удобный вариант</p>
+            <a
+              href={`https://t.me/GSAcademy59?text=${encodeURIComponent('Здравствуйте! Хочу записаться на тренировку, помогите выбрать время')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black py-3.5 px-10 rounded-md text-base hover:opacity-90 transition-all hover:scale-105 shadow-2xl shadow-blue-500/30"
+            >
+              Записаться на тренировку
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+      <BreadcrumbsJsonLd name="Расписание" path="/schedule" />
+    </>
   );
 }

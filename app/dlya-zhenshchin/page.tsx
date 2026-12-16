@@ -7,6 +7,7 @@ import FinalCta from "@/components/FinalCta";
 import Reveal from "@/components/Reveal";
 import pricingJson from "@/data/pricing.json";
 import reviewsJson from "@/data/reviews.json";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/dlya-zhenshchin";
 const SOURCE = "Для женщин (посадочная)";
@@ -182,6 +183,7 @@ export default function WomenPage() {
       <Pricing strip="personal" />
       <LandingLinks current="/dlya-zhenshchin" />
       <FinalCta source="Для женщин (посадочная), оффер перед подвалом" />
+      <BreadcrumbsJsonLd name="Для женщин" path="/dlya-zhenshchin" />
     </>
   );
 }

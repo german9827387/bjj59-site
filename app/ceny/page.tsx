@@ -9,6 +9,7 @@ import FinalCta from "@/components/FinalCta";
 import pricingJson from "@/data/pricing.json";
 import giftJson from "@/data/gift.json";
 import { personalFormats, personalPriceLine, formatPrice } from "@/lib/personal";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 /**
  * /ceny — сводная страница цен. Цифр в коде нет: абонементы читаются из
@@ -222,6 +223,7 @@ export default function PricesPage() {
 
       <LandingLinks current="/ceny" />
       <FinalCta source="Цены (посадочная), оффер перед подвалом" />
+      <BreadcrumbsJsonLd name="Цены" path="/ceny" />
     </>
   );
 }

@@ -3,6 +3,7 @@ import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks } from
 import { KidsGroups, LandingSchedule } from "@/components/LandingSchedule";
 import Pricing from "@/components/Pricing";
 import FinalCta from "@/components/FinalCta";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/deti";
 const TITLE = "Единоборства для детей в Перми — с 3 лет | GS academy";
@@ -107,6 +108,7 @@ export default function KidsPage() {
       </LandingSection>
       <LandingLinks current="/deti" />
       <FinalCta source="Дети (посадочная), оффер перед подвалом" />
+      <BreadcrumbsJsonLd name="Дети" path="/deti" />
     </>
   );
 }
