@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     return [
       { source: "/muaythai", destination: "/boxing", permanent: true },
       { source: "/muaythai/:path*", destination: "/boxing", permanent: true },
+      // Старые адреса из поисковой выдачи (404 по логу nginx).
+      { source: "/kids", destination: "/deti", permanent: true },
+      { source: "/vzroslyie", destination: "/vzroslym", permanent: true },
+      { source: "/personal", destination: "/personalnye-trenirovki", permanent: true },
+      { source: "/price", destination: "/ceny", permanent: true },
+      { source: "/contacts", destination: "/", permanent: true },
+      { source: "/contact", destination: "/", permanent: true },
     ];
   },
   async headers() {
