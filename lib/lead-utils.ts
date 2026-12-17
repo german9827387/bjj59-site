@@ -269,6 +269,10 @@ export interface LeadPayload {
   dayTime?: string;
   /** Свободный текст с деталями заказа — например, для подарочного сертификата. */
   note?: string;
+  /** Лид-магнит: /sinij-poyas (вводные видео, полный курс) или «Сезон онлайн» на /programma. */
+  magnet?: "belt_intro" | "belt_course" | "season";
+  /** Где тренируется: «perm» — Пермь и край, «other» — другой город. */
+  city?: "perm" | "other";
 }
 
 export type LeadResult = { ok: true } | { ok: false; error: string };
@@ -296,6 +300,10 @@ export async function postLead(payload: LeadPayload): Promise<LeadResult> {
     direction: payload.direction ?? "",
     dayTime: payload.dayTime ?? "",
     note: payload.note ?? "",
+    // Поля лид-магнита уходят только из его форм: тело запроса прочих форм
+    // остаётся байт в байт прежним.
+    ...(payload.magnet ? { magnet: payload.magnet } : {}),
+    ...(payload.city ? { city: payload.city } : {}),
     utm,
   });
 

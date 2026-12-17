@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/dlya-zhenshchin`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/ceny`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/schedule`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/programma`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/sinij-poyas`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/gift`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     ...ARTICLES.map((a) => ({

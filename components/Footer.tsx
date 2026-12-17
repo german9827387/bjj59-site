@@ -108,6 +108,8 @@ const pageLinks = [
   { label: "Для женщин", href: "/dlya-zhenshchin" },
   { label: "Цены", href: "/ceny" },
   { label: "Расписание", href: "/schedule" },
+  { label: "Программа на год", href: "/programma" },
+  { label: "Дорога к синему поясу", href: "/sinij-poyas" },
   { label: "Блог", href: "/blog" },
 ];
 

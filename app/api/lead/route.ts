@@ -1,13 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { allow, clientIp, mark, recent } from "@/lib/rate-limit";
+import {
+  clean,
+  esc,
+  markerLines,
+  parseCity,
+  parseMagnet,
+  telegramHtml,
+  telegramPlain,
+  trafficLines,
+  type LeadMessageFields,
+} from "@/lib/lead-message";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
-
-/** Экранирование для parse_mode: "HTML" (Telegram требует только эти три). */
-function esc(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
 
 /** Те же правила, что и на клиенте (lib/lead-utils.ts): 8 912… → 7 912…, 912… → 7 912… */
 function normalizePhone(val: string): string {
@@ -24,14 +30,6 @@ function prettyPhone(digits: string): string {
   return `+7 (${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6, 8)}-${p.slice(8, 10)}`;
 }
 
-/** Убирает управляющие символы, которые ломают JSON/вывод, и подрезает длину. */
-function clean(val: unknown, max: number): string {
-  return String(val ?? "")
-    .replace(/[\u0000-\u001f\u007f]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
-}
 
 interface TelegramSendResult {
   ok: boolean;
@@ -83,93 +81,6 @@ async function sendTelegram(
   return last;
 }
 
-const UTM_LABELS: Record<string, string> = {
-  utm_source: "Источник",
-  utm_medium: "Тип трафика",
-  utm_campaign: "Кампания",
-  utm_content: "Объявление",
-  utm_term: "Ключевое слово",
-  yclid: "Клик Яндекс.Директ",
-  ysclid: "Клик Яндекс",
-  gclid: "Клик Google Ads",
-  gbraid: "Клик Google Ads",
-  wbraid: "Клик Google Ads",
-  fbclid: "Клик Meta",
-  rb_clickid: "Клик VK Реклама",
-};
-
-/** Ключи, наличие которых означает «трафик размечен». */
-const AD_KEYS = Object.keys(UTM_LABELS);
-
-/**
- * Человеческое имя площадки по хосту перехода.
- *
- * Без этого «прямой заход» был свалкой: настоящие прямые заходы, органика
- * Яндекса, переходы из Telegram-канала и закладки выглядели одинаково — и
- * по такой строке нельзя решить, куда вкладывать деньги.
- */
-const REFERRER_LABELS: Array<[RegExp, string]> = [
-  // Карты идут первыми: их хост совпадает с поисковым, и общее правило
-  // ниже подписало бы переход из карточки организации как органику.
-  [/(^|\.)yandex\.[a-z.]+\/maps$/, "Яндекс Карты"],
-  [/(^|\.)google\.[a-z.]+\/maps$/, "Google Карты"],
-  [/(^|\.)yandex\./, "органический поиск Яндекс"],
-  [/(^|\.)ya\.ru$/, "органический поиск Яндекс"],
-  [/(^|\.)google\./, "органический поиск Google"],
-  [/(^|\.)(bing|duckduckgo|mail)\./, "органический поиск"],
-  [/(^|\.)vk\.(com|ru)$/, "ВКонтакте"],
-  [/(^|\.)(t\.me|telegram\.org|telegram\.me)$/, "Telegram"],
-  [/(^|\.)2gis\./, "2ГИС"],
-  [/(^|\.)(instagram|facebook)\./, "Instagram/Facebook"],
-  [/(^|\.)youtube\./, "YouTube"],
-  [/(^|\.)avito\./, "Авито"],
-];
-
-function referrerLabel(host: string): string {
-  const found = REFERRER_LABELS.find(([re]) => re.test(host));
-  return found ? found[1] : `переход с ${host}`;
-}
-
-/**
- * Строки блока «Источник трафика» — общие для Telegram и письма.
- *
- * Заявка без меток больше не считается автоматически прямым заходом:
- * Яндекс.Директ с автоматической разметкой присылает только `yclid`, а
- * органика не присылает ничего, кроме referrer'а.
- */
-function trafficLines(utm: Record<string, string>): string[] {
-  const lines = AD_KEYS.filter((key) => utm[key]).map(
-    (key) => `📌 ${UTM_LABELS[key]}: ${clean(utm[key], 200)}`
-  );
-
-  const ref = clean(utm.referrer, 100);
-
-  // Дата перехода приходит, только если он был не сегодня: значит, человек
-  // пришёл раньше, а заявку оставил в этот раз напрямую. Без этой подписи
-  // «Источник: ВКонтакте» выглядело как ошибка — заходили-то напрямую.
-  const at = clean(utm.source_at, 20);
-  const when = at ? ` · переход ${at}` : "";
-
-  if (lines.length) {
-    if (ref) lines.push(`🔗 Переход с: ${ref}${when}`);
-    else if (at) lines.push(`🕓 Переход по метке: ${at}`);
-  } else {
-    lines.push(`📍 Источник: ${ref ? referrerLabel(ref) : "прямой заход или закладка"}${when}`);
-  }
-
-  const first = clean(utm.first_touch, 200);
-  if (first) lines.push(`🕓 Первый заход: ${first}`);
-
-  // ClientID печатается отдельно от рекламных ключей и намеренно не входит в
-  // AD_KEYS: он есть почти всегда, и попади он туда — заявка с прямого захода
-  // перестала бы считаться непромеченной и строка «Источник» исчезла бы.
-  // Нужен, чтобы заявку можно было сшить с визитом в Метрике и вернуть
-  // обратно офлайн-конверсией «пришёл на пробное».
-  const clientId = clean(utm.ym_client_id, 40);
-  if (clientId) lines.push(`🆔 ClientID: ${clientId}`);
-
-  return lines;
-}
 
 /**
  * Замок на форму.
@@ -212,6 +123,9 @@ export async function POST(req: NextRequest) {
   const direction = clean(body.direction, 100);
   const dayTime = clean(body.dayTime, 100);
   const note = clean(body.note, 600);
+  // Поля лид-магнита (/sinij-poyas): только из белого списка, у прочих форм пусты.
+  const magnet = parseMagnet(body.magnet);
+  const city = parseCity(body.city);
   const utm =
     body.utm && typeof body.utm === "object" && !Array.isArray(body.utm)
       ? (body.utm as Record<string, string>)
@@ -243,7 +157,7 @@ export async function POST(req: NextRequest) {
   }).format(new Date());
 
   // Полезная нагрузка для аварийного лога — по ней заявку можно восстановить из логов
-  const leadRecord = { name, phone: telLink, source, direction, dayTime, note, utm, at: now };
+  const leadRecord = { name, phone: telLink, source, direction, dayTime, note, magnet, city, utm, at: now };
 
   const utmLines = trafficLines(utm);
 
@@ -255,24 +169,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, warn: "Telegram not configured" });
   }
 
-  const lines = [
-    `👤 Имя: ${name || "не указано"}`,
-    `📞 Телефон: ${phone}`,
-    ...(direction ? [`🥊 Направление: ${direction}`] : []),
-    ...(dayTime ? [`📅 День и время: ${dayTime}`] : []),
-    ...(note ? [`📝 ${note}`] : []),
-    `🕐 Время: ${now} (Пермь)`,
-    ...(source ? [`📋 Форма: ${source}`] : []),
-    "",
-    "Источник трафика:",
-    ...utmLines,
-  ];
-
-  const htmlText = [
-    "🥋 <b>Новая заявка с сайта bjj59.ru</b>",
-    "",
-    ...lines.map(esc),
-  ].join("\n");
+  const fields: LeadMessageFields = {
+    name,
+    phone,
+    direction,
+    dayTime,
+    note,
+    source,
+    now,
+    utmLines,
+    magnet,
+    city,
+  };
+  const htmlText = telegramHtml(fields);
 
   let sent = await sendTelegram(token, chatId, htmlText, "HTML");
 
@@ -280,7 +189,7 @@ export async function POST(req: NextRequest) {
   // Заявка важнее форматирования.
   if (!sent.ok && sent.status === 400) {
     console.error("[lead] Telegram отверг HTML-разметку, отправляю простым текстом:", sent.error);
-    sent = await sendTelegram(token, chatId, ["🥋 Новая заявка с сайта bjj59.ru", "", ...lines].join("\n"));
+    sent = await sendTelegram(token, chatId, telegramPlain(fields));
   }
 
   if (!sent.ok) {
@@ -308,9 +217,12 @@ export async function POST(req: NextRequest) {
     const alert = sent.ok
       ? ""
       : `<p style="color:#b91c1c"><b>⚠️ Telegram недоступен — заявка пришла только этим письмом. Перезвоните.</b></p>`;
+    const markersHtml = markerLines(magnet, city)
+      .map((m) => `<p><b>${esc(m)}</b></p>`)
+      .join("");
     const emailHtml = `
       <h2 style="color:#1d4ed8">🥋 Новая заявка — bjj59.ru</h2>
-      ${alert}
+      ${alert}${markersHtml}
       <table style="font-size:15px;line-height:1.7">
         <tr><td><b>Имя:</b></td><td>${esc(name)}</td></tr>
         <tr><td><b>Телефон:</b></td><td><a href="tel:${esc(telLink)}">${esc(phone)}</a></td></tr>

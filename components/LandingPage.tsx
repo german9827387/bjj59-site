@@ -21,6 +21,8 @@ export const LANDING_LINKS = [
   { href: "/personalnye-trenirovki", label: "Персональные тренировки" },
   { href: "/dlya-zhenshchin", label: "Единоборства для девушек и женщин" },
   { href: "/ceny", label: "Цены на тренировки" },
+  { href: "/programma", label: "Программа БЖЖ на год" },
+  { href: "/sinij-poyas", label: "Дорога к синему поясу в БЖЖ" },
 ] as const;
 
 interface HeroProps {

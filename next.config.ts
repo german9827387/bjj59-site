@@ -41,7 +41,8 @@ const nextConfig: NextConfig = {
           // источников браузер резал их на каждой странице.
           // tag.js для части посетителей (VPN/зарубежный IP) ходит на mc.yandex.com — без него цели теряются (16.12.2026).
           "connect-src 'self' https://api.vk.com https://mc.yandex.ru wss://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com",
-          "frame-src https://yandex.ru https://mc.yandex.ru https://mc.yandex.com",
+          // rutube.ru — плееры вводных видео на /sinij-poyas (lib/programma.ts, INTRO_VIDEOS).
+          "frame-src https://yandex.ru https://mc.yandex.ru https://mc.yandex.com https://rutube.ru",
           "frame-ancestors 'none'",
         ].join("; "),
       },

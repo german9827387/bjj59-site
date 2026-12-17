@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import DirectionPage from "@/components/DirectionPage";
 import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
@@ -73,6 +74,26 @@ export default function BJJPage() {
         image="/bjj.jpg"
         accent="#3b82f6"
       />
+      <section className="py-14 bg-[#0a0a0a] border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link
+            href="/sinij-poyas"
+            className="group block bg-[#0d0d0d] border border-blue-500/30 hover:border-blue-500/60 rounded-2xl p-6 transition-colors"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400 mb-2">Бесплатно</p>
+            <h2 className="text-white font-black text-xl mb-2">Дорога к синему поясу</h2>
+            <p className="text-gray-400 text-sm">12 этапов и чек-лист техник. Начните с бесплатных вводных видео →</p>
+          </Link>
+          <Link
+            href="/programma"
+            className="group block bg-[#0d0d0d] border border-[#1a1a1a] hover:border-white/20 rounded-2xl p-6 transition-colors"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Программа</p>
+            <h2 className="text-white font-black text-xl mb-2">Программа БЖЖ на год</h2>
+            <p className="text-gray-400 text-sm">Темы по месяцам в кимоно и без кимоно →</p>
+          </Link>
+        </div>
+      </section>
       <BreadcrumbsJsonLd name="БЖЖ" path="/bjj" />
     </>
   );
