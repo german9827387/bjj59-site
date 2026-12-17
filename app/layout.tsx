@@ -171,7 +171,7 @@ export default function RootLayout({
           <HideOnAdmin>
             <Navbar />
           </HideOnAdmin>
-          <main className="pb-20 md:pb-0">{children}</main>
+          <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</main>
           <HideOnAdmin>
             <Footer />
             <ClientShells />

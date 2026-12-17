@@ -227,7 +227,7 @@ export default function GiftCertificate() {
                   </div>
                   <h3 className="text-white font-black text-2xl mb-2">Заявка принята</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    Перезвоним в течение 30 минут, подтвердим детали и пришлём
+                    В рабочее время перезвоним в течение 30 минут, подтвердим детали и пришлём
                     сертификат картинкой — останется только переслать.
                   </p>
                 </div>

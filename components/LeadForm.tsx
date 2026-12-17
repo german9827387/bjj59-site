@@ -51,7 +51,7 @@ export default function LeadForm() {
               Записаться на пробное
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-white leading-tight mb-5">
-              Перезвоним{" "}
+              В рабочее время перезвоним{" "}
               <span className="bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">
                 за 30 минут
               </span>
@@ -88,7 +88,7 @@ export default function LeadForm() {
                   </div>
                   <h3 className="text-white font-black text-2xl mb-2">Заявка принята!</h3>
                   <p className="text-gray-400">
-                    Мы получили ваш номер и перезвоним в течение 30 минут.
+                    Мы получили ваш номер и в рабочее время перезвоним в течение 30 минут.
                   </p>
                 </div>
               ) : (

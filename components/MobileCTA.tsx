@@ -35,7 +35,40 @@ export default function MobileCTA() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
+      {/* Мобильная полоса (< md): подписанные кнопки, без раскрытия */}
+      <div
+        className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-[#0a0a0a]/95 backdrop-blur border-t border-[#2a2a2a] px-3 pt-2 flex items-center gap-2"
+        style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
+      >
+        <a
+          href={TG_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="bar-tg"
+          className="flex-1 h-12 rounded-xl bg-[#229ED9] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform"
+        >
+          <Send className="w-4 h-4" /> Telegram
+        </a>
+        <button
+          type="button"
+          data-testid="bar-max"
+          onClick={() => { reachGoal("max_click"); window.open(MAX_URL, "_blank"); }}
+          className="flex-1 h-12 rounded-xl bg-[#168ACD] text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform"
+        >
+          <span className="font-black leading-none">M</span> MAX
+        </button>
+        <button
+          type="button"
+          data-testid="bar-phone"
+          aria-label="Позвонить нам"
+          onClick={() => { reachGoal("phone_click"); window.location.href = PHONE_URL; }}
+          className="w-12 h-12 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center active:scale-95 transition-transform"
+        >
+          <Phone className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-3 pointer-events-none">
         {items.map((item, i) => (
           <div
             key={i}

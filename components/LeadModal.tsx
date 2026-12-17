@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X, Phone, User, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X, Phone, User, ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react";
 import { persistUtm, formatPhone, isValidPhone, postLead, reachGoal, reachGoalOnce, reachLeadGoal } from "@/lib/lead-utils";
+import { TG_URL, MAX_URL } from "@/lib/contacts";
 import ConsentCheckbox from "./ConsentCheckbox";
 
 interface LeadModalProps {
@@ -19,6 +20,7 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { persistUtm(); }, []);
 
@@ -36,8 +38,13 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
 
   // Одна точка для всех кнопок «Записаться» на сайте: считаем открытие формы
   useEffect(() => {
-    if (isOpen) reachGoal("form_open");
+    if (isOpen) reachGoalOnce("lead_form_open");
   }, [isOpen]);
+
+  // Фокус в телефон, а не в имя (имя необязательно)
+  useEffect(() => {
+    if (isOpen && !sent) phoneRef.current?.focus();
+  }, [isOpen, sent]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +99,7 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
               </div>
               <h3 className="text-white font-black text-2xl mb-2">Заявка отправлена!</h3>
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                Мы получили ваши данные. Перезвоним в течение 30 минут и подберём удобное время.
+                Мы получили ваши данные. В рабочее время перезвоним в течение 30 минут и подберём удобное время.
               </p>
               <button
                 onClick={onClose}
@@ -116,7 +123,7 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
                   </span>
                 </h3>
                 <p className="text-gray-400 text-sm mt-2">
-                  Перезвоним за 30 минут и подберём удобное время
+                  В рабочее время перезвоним за 30 минут и подберём удобное время
                 </p>
               </div>
 
@@ -135,6 +142,7 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
                 <div className="relative">
                   <Phone size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
                   <input
+                    ref={phoneRef}
                     type="tel"
                     value={phone}
                     onChange={(e) => { reachGoalOnce("form_start"); setPhone(formatPhone(e.target.value)); setError(""); }}
@@ -157,6 +165,28 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
                   )}
                 </button>
 
+                <div className="pt-2">
+                  <p className="text-gray-500 text-xs text-center mb-2">или напишите нам</p>
+                  <div className="flex gap-2">
+                    <a
+                      href={TG_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="modal-tg"
+                      className="flex-1 h-11 rounded-xl bg-[#229ED9] text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                    >
+                      <Send size={15} /> Telegram
+                    </a>
+                    <button
+                      type="button"
+                      data-testid="modal-max"
+                      onClick={() => { reachGoal("max_click"); window.open(MAX_URL, "_blank"); }}
+                      className="flex-1 h-11 rounded-xl bg-[#168ACD] text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                    >
+                      <span className="font-black leading-none">M</span> MAX
+                    </button>
+                  </div>
+                </div>
               </form>
             </>
           )}
