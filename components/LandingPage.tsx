@@ -23,6 +23,7 @@ export const LANDING_LINKS = [
   { href: "/ceny", label: "Цены на тренировки" },
   { href: "/programma", label: "Программа БЖЖ на год" },
   { href: "/sinij-poyas", label: "Дорога к синему поясу в БЖЖ" },
+  { href: "/nalogovyj-vychet", label: "Налоговый вычет за тренировки" },
 ] as const;
 
 interface HeroProps {

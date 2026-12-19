@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Gift, User, Users } from "lucide-react";
 import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks, LandingCtaButton } from "@/components/LandingPage";
 import Pricing from "@/components/Pricing";
+import TaxDeductionCalc from "@/components/TaxDeductionCalc";
 import PlanRow from "@/components/PersonalPlanRow";
 import Reveal from "@/components/Reveal";
 import FinalCta from "@/components/FinalCta";
@@ -136,7 +137,16 @@ export default function PricesPage() {
       </LandingSection>
 
       {/* Те же карточки тарифов, что на главной: данные одни — data/pricing.json. */}
-      <Pricing strip="personal" />
+      <Pricing strip="personal" taxBadge />
+
+      <LandingSection
+        eyebrow="Налоговый вычет"
+        title="Вернёте 13% стоимости"
+        accentWord="тренировок"
+        lead="Академия в перечне Минспорта на 2027 год: часть оплаты за занятия можно вернуть через налоговый вычет. Посчитайте для себя."
+      >
+        <TaxDeductionCalc />
+      </LandingSection>
 
       <LandingSection
         eyebrow="Заморозки"

@@ -110,6 +110,7 @@ const pageLinks = [
   { label: "Расписание", href: "/schedule" },
   { label: "Программа на год", href: "/programma" },
   { label: "Дорога к синему поясу", href: "/sinij-poyas" },
+  { label: "Налоговый вычет", href: "/nalogovyj-vychet" },
   { label: "Блог", href: "/blog" },
 ];
 

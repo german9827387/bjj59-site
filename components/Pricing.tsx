@@ -7,6 +7,17 @@ import Reveal from "./Reveal";
 import LeadModal from "./LeadModal";
 import PersonalModal from "./PersonalModal";
 import { personalPriceLine, formatPrice } from "@/lib/personal";
+import { TAX_PLANS, calcDeduction } from "@/lib/tax-deduction";
+
+// Значок есть и у семейного абонемента, хотя в калькулятор он не входит (две цены).
+const taxPlanIds = new Set([...TAX_PLANS.map((p) => p.id), "family"]);
+
+// Строка под карточками на главной: тариф «месяц», 12 мес., 1 человек — из тех же данных и той же функции, что калькулятор.
+const monthlyPlan = pricingJson.find((p) => p.id === "monthly");
+const monthlyTax = TAX_PLANS.find((p) => p.id === "monthly");
+const monthlyAfterTax = monthlyTax
+  ? calcDeduction({ pricePerMonth: monthlyTax.pricePerMonth, months: 12, people: 1, otherDeductions: 0 }).perMonthPerPerson
+  : 0;
 
 const plans = pricingJson;
 const personalPrice = personalPriceLine();
@@ -14,9 +25,15 @@ const personalPrice = personalPriceLine();
 type PricingProps = {
   /** Полоска под блоком цен: сертификат (по умолчанию) или персональные тренировки */
   strip?: "gift" | "personal";
+  /**
+   * Значок «−13% с налоговым вычетом» на карточках абонементов. true — ведёт к калькулятору
+   * на странице (/ceny). "home" — калькулятора на странице нет: значок некликабельный, под
+   * карточками строка с расчётом и ссылка на /ceny#vychet-calc.
+   */
+  taxBadge?: boolean | "home";
 };
 
-export default function Pricing({ strip = "gift" }: PricingProps) {
+export default function Pricing({ strip = "gift", taxBadge = false }: PricingProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [personalOpen, setPersonalOpen] = useState(false);
 
@@ -94,6 +111,20 @@ export default function Pricing({ strip = "gift" }: PricingProps) {
                   </span>
                 </div>
 
+                {taxBadge && taxPlanIds.has(plan.id) &&
+                  (taxBadge === "home" ? (
+                    <span className={`self-start -mt-1 sm:-mt-2 mb-3 sm:mb-4 text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-md leading-tight ${plan.highlight ? "bg-white/15 text-white" : "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"}`}>
+                      −13% с налоговым вычетом
+                    </span>
+                  ) : (
+                    <a
+                      href="#vychet-calc"
+                      className={`self-start -mt-1 sm:-mt-2 mb-3 sm:mb-4 text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-md leading-tight transition-colors ${plan.highlight ? "bg-white/15 text-white hover:bg-white/25" : "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20"}`}
+                    >
+                      −13% с налоговым вычетом
+                    </a>
+                  ))}
+
                 {/* Разделитель */}
                 <div className={`h-px mb-5 ${plan.highlight ? "bg-white/20" : "bg-white/[0.06]"}`} />
 
@@ -121,6 +152,18 @@ export default function Pricing({ strip = "gift" }: PricingProps) {
             </Reveal>
           ))}
         </div>
+
+        {taxBadge === "home" && monthlyPlan && (
+          <div className="mt-5 sm:mt-6 text-center">
+            <p className="text-gray-300 text-sm sm:text-base">
+              {monthlyPlan.title} {monthlyPlan.price} ₽ → с налоговым вычетом фактически{" "}
+              <span className="text-emerald-300 font-bold">{formatPrice(monthlyAfterTax)} ₽ в месяц</span>
+            </p>
+            <Link href="/ceny#vychet-calc" className="inline-block mt-2 text-xs text-gray-400 hover:text-blue-300 underline underline-offset-4 transition-colors">
+              Посчитать для своей семьи →
+            </Link>
+          </div>
+        )}
 
         {/* Полоска под блоком цен: персональные (страницы направлений) или сертификат (главная); не карточкой — сломала бы сетку 4+4 */}
         {strip === "personal" ? (

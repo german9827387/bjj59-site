@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks } from "@/components/LandingPage";
 import { KidsGroups, LandingSchedule } from "@/components/LandingSchedule";
 import Pricing from "@/components/Pricing";
@@ -91,6 +92,14 @@ export default function KidsPage() {
         ctaLabel="Записать ребёнка на бесплатное занятие →"
         image="/gym1.jpg"
       />
+      <div className="bg-[#0a0a0a] px-4 sm:px-6 lg:px-8 pb-2">
+        <Link
+          href="/nalogovyj-vychet"
+          className="block max-w-4xl mx-auto text-center rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-5 py-3 text-sm text-emerald-200 hover:bg-emerald-500/10 transition-colors"
+        >
+          Родителям: вычет 13% за ребёнка до 18 лет и студента-очника до 24 →
+        </Link>
+      </div>
       <LandingSection eyebrow="Что получает ребёнок" title="Зачем ребёнку" accentWord="единоборства">
         <InfoCards items={benefits} />
       </LandingSection>

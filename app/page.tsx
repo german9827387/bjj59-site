@@ -40,7 +40,7 @@ export default function Home() {
       <FAQ variant="adults" />
       <Reviews />
       <LeadForm />
-      <Pricing />
+      <Pricing taxBadge="home" />
       <PersonalTraining />
       <FAQ />
       <FirstTraining />
