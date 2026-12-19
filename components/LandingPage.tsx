@@ -176,6 +176,9 @@ export function InfoCards({ items }: { items: { title: string; desc: string; met
   );
 }
 
+/** Префикс маркера-заглушки: ответ ещё не дал владелец. Такие вопросы не попадают в JSON-LD. */
+export const OWNER_ANSWER_MARK = "[[ОТВЕТ ВЛАДЕЛЬЦА";
+
 /** Аккордеон вопросов с разметкой FAQPage (один экземпляр на страницу). */
 export function LandingFaq({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -215,7 +218,7 @@ export function LandingFaq({ items }: { items: { q: string; a: string }[] }) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: items.map((f) => ({
+            mainEntity: items.filter((f) => !f.a.includes(OWNER_ANSWER_MARK)).map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -270,5 +273,38 @@ export function LandingCtaButton({ source, children }: { source: string; childre
       </button>
       <LeadModal isOpen={open} onClose={() => setOpen(false)} source={source} />
     </>
+  );
+}
+
+/**
+ * Компактный блок записи для середины длинной посадочной: одна строка текста
+ * и кнопка, открывающая то же окно заявки (LeadModal) со своим source.
+ */
+export function LandingMidCta({
+  source,
+  title = "Записаться на бесплатное занятие",
+  text = "Подберём группу и время — первое занятие бесплатно.",
+}: {
+  source: string;
+  title?: string;
+  text?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="bg-[#0a0a0a] px-4 sm:px-6 lg:px-8 py-6" data-testid="landing-mid-cta">
+      <div className="max-w-4xl mx-auto rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-500/10 to-cyan-500/[0.04] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between text-center sm:text-left">
+        <div>
+          <p className="text-white font-bold text-base">{title}</p>
+          <p className="text-gray-400 text-sm mt-1">{text}</p>
+        </div>
+        <button
+          onClick={() => setOpen(true)}
+          className="shrink-0 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-3.5 px-8 rounded-md text-sm hover:opacity-90 transition-opacity"
+        >
+          Записаться бесплатно
+        </button>
+      </div>
+      <LeadModal isOpen={open} onClose={() => setOpen(false)} source={source} />
+    </div>
   );
 }

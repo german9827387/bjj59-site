@@ -11,9 +11,12 @@ interface LeadModalProps {
   onClose: () => void;
   /** Метка формы в уведомлении. Позволяет отличать, откуда пришла заявка. */
   source?: string;
+  /** Необязательно: предзаполнение полей заявки (например, из карточки расписания). */
+  direction?: string;
+  dayTime?: string;
 }
 
-export default function LeadModal({ isOpen, onClose, source = "Модальное окно" }: LeadModalProps) {
+export default function LeadModal({ isOpen, onClose, source = "Модальное окно", direction, dayTime }: LeadModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
@@ -53,7 +56,7 @@ export default function LeadModal({ isOpen, onClose, source = "Модально�
     if (!agreed) { setError("Подтвердите согласие на обработку персональных данных"); return; }
     setLoading(true);
     setError("");
-    const res = await postLead({ name, phone, source });
+    const res = await postLead({ name, phone, source, direction, dayTime });
     setLoading(false);
     if (!res.ok) { setError(res.error); return; }
     setSent(true);

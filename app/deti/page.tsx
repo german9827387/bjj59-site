@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks } from "@/components/LandingPage";
+import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks, LandingMidCta } from "@/components/LandingPage";
 import { KidsGroups, LandingSchedule } from "@/components/LandingSchedule";
 import Pricing from "@/components/Pricing";
 import FinalCta from "@/components/FinalCta";
@@ -53,6 +53,14 @@ const benefits = [
   },
 ];
 
+// Ответы владельца на вопросы родителей (19.12.2026).
+const OWNER_ANSWERS = {
+  watch: "Да. В зоне ожидания стоят мониторы с видеотрансляцией из залов — родители видят тренировку, не мешая детям.",
+  groupSize: "Зависит от возраста. В группе 3–5 лет — примерно до 10 детей. В группах 6–9 лет и старше — обычно 15–20 человек, иногда около 10.",
+  medical: "Да, справка от врача для детей нужна обязательно. Но не сразу: её можно принести через некоторое время, когда ребёнок втянется и начнёт ходить регулярно.",
+  firstLesson: "Приходите к нам в зал на ул. Аркадия Гайдара, 8б. Занятие для детей 3–5 лет длится 1 час, для детей от 6 лет и взрослых — 1,5 часа. Если есть своя экипировка — кимоно для джиу-джитсу или перчатки для бокса — возьмите. Если нет, на первом занятии всё выдадим. Главное — спортивная одежда и сменная обувь (тапочки или сланцы, чтобы дойти от гардероба до раздевалки и зала).",
+};
+
 const faq = [
   {
     q: "Со скольки лет берёте детей?",
@@ -72,12 +80,16 @@ const faq = [
   },
   {
     q: "Что взять с собой на первую тренировку?",
-    a: "Только спортивную одежду и воду. Экипировку на первое занятие мы предоставляем бесплатно. Дальше — только если захотите купить своё.",
+    a: "Спортивную одежду, воду и сменную обувь — тапочки или сланцы, чтобы дойти от гардероба до раздевалки и зала. Если есть своя экипировка — кимоно или перчатки — возьмите; если нет, на первом занятии всё выдадим бесплатно.",
   },
   {
     q: "Что включает семейный абонемент?",
     a: "Семейный абонемент — это папа (или мама) + ребёнок по специальной цене. Каждый занимается в своей группе, но в одном зале. Первый член семьи — 6 500 ₽, второй и следующие — 5 500 ₽.",
   },
+  { q: "Можно ли родителю посмотреть занятие?", a: OWNER_ANSWERS.watch },
+  { q: "Сколько детей в группе?", a: OWNER_ANSWERS.groupSize },
+  { q: "Нужна ли справка от врача?", a: OWNER_ANSWERS.medical },
+  { q: "Как проходит первое занятие? Вдруг ребёнок застесняется?", a: OWNER_ANSWERS.firstLesson },
 ];
 
 export default function KidsPage() {
@@ -104,6 +116,7 @@ export default function KidsPage() {
         <InfoCards items={benefits} />
       </LandingSection>
       <KidsGroups />
+      <LandingMidCta source="Дети — CTA середина 1" title="Записать ребёнка на бесплатное занятие" text="Подберём группу по возрасту и удобное время." />
       <LandingSchedule
         audience="kids"
         eyebrow="Расписание"
@@ -111,7 +124,8 @@ export default function KidsPage() {
         accentWord="групп"
         lead="Занятия идут на ул. Аркадия Гайдара 8б, в Мотовилихинском районе (Городские Горки)."
       />
-      <Pricing />
+      <LandingMidCta source="Дети — CTA середина 2" title="Выбрали время? Запишем на пробное" text="Первое занятие бесплатно, экипировку дадим на месте." />
+      <Pricing taxBadge="home" />
       <LandingSection eyebrow="Вопросы родителей" title="Частые вопросы" accentWord="родителей">
         <LandingFaq items={faq} />
       </LandingSection>

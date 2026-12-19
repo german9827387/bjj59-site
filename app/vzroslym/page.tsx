@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LandingHero, LandingSection, InfoCards, LandingLinks } from "@/components/LandingPage";
+import { LandingHero, LandingSection, InfoCards, LandingLinks, LandingMidCta } from "@/components/LandingPage";
 import { LandingSchedule } from "@/components/LandingSchedule";
 import FAQ from "@/components/FAQ";
 import Pricing from "@/components/Pricing";
@@ -76,6 +76,7 @@ export default function AdultsPage() {
       {/* Вопросы 30+/40+. Разметка FAQPage в варианте adults не выводится (она
           есть только в общем блоке главной), так что дублей на странице нет. */}
       <FAQ variant="adults" />
+      <LandingMidCta source="Взрослые — CTA середина 1" />
       <LandingSchedule
         audience="adults"
         eyebrow="Расписание"
@@ -83,7 +84,8 @@ export default function AdultsPage() {
         accentWord="взрослых"
         lead="Занятия идут на ул. Аркадия Гайдара 8б, в Мотовилихинском районе (Городские Горки). У групп с пометкой «от 10 лет» возрастной порог указан в самом расписании."
       />
-      <Pricing strip="personal" />
+      <LandingMidCta source="Взрослые — CTA середина 2" title="Выбрали время? Запишем на пробное" text="Первое занятие бесплатно, экипировку дадим на месте." />
+      <Pricing strip="personal" taxBadge="home" />
       <LandingLinks current="/vzroslym" />
       <FinalCta source="Взрослые (посадочная), оффер перед подвалом" />
       <BreadcrumbsJsonLd name="Взрослым" path="/vzroslym" />

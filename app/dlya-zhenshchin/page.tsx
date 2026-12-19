@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks, LandingCtaButton } from "@/components/LandingPage";
+import { LandingHero, LandingSection, InfoCards, LandingFaq, LandingLinks, LandingCtaButton, LandingMidCta } from "@/components/LandingPage";
 import { LandingSchedule } from "@/components/LandingSchedule";
 import Pricing from "@/components/Pricing";
 import FinalCta from "@/components/FinalCta";
@@ -91,7 +91,7 @@ const faq = [
   },
   {
     q: "Что взять на первое занятие?",
-    a: "Удобную спортивную одежду и воду. Экипировку на первое занятие даём на месте бесплатно — покупать заранее ничего не нужно.",
+    a: "Удобную спортивную одежду, воду и сменную обувь — тапочки или сланцы, чтобы дойти от гардероба до раздевалки и зала. Экипировку на первое занятие даём на месте бесплатно — покупать заранее ничего не нужно.",
   },
   {
     q: "Можно ли прийти с подругой?",
@@ -151,6 +151,8 @@ export default function WomenPage() {
         </div>
       </LandingSection>
 
+      <LandingMidCta source="Для женщин — CTA середина 1" text="Подберём группу под ваш уровень — первое занятие бесплатно." />
+
       <LandingSchedule
         audience="adults"
         eyebrow="Расписание"
@@ -158,6 +160,8 @@ export default function WomenPage() {
         accentWord="взрослых"
         lead="Занятия идут на ул. Аркадия Гайдара 8б, в Мотовилихинском районе (Городские Горки). Группы делятся по уровню подготовки."
       />
+
+      <LandingMidCta source="Для женщин — CTA середина 2" title="Выбрали время? Запишем на пробное" text="Первое занятие бесплатно, экипировку дадим на месте." />
 
       {reviews.length > 0 && (
         <LandingSection eyebrow="Отзывы" title="Что говорят" accentWord="ученики">
@@ -180,7 +184,7 @@ export default function WomenPage() {
         </div>
       </LandingSection>
 
-      <Pricing strip="personal" />
+      <Pricing strip="personal" taxBadge="home" />
       <LandingLinks current="/dlya-zhenshchin" />
       <FinalCta source="Для женщин (посадочная), оффер перед подвалом" />
       <BreadcrumbsJsonLd name="Для женщин" path="/dlya-zhenshchin" />
