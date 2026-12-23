@@ -45,11 +45,11 @@ export function LandingHero({ title, tagline, text, bullets, source, ctaLabel = 
       <section className="relative min-h-[88vh] flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 bg-[#0a0a0a]" />
         <div className="absolute inset-0 lg:hidden">
-          <Image src={image} alt="" fill className="object-cover opacity-35" sizes="100vw" />
+          <Image src={image} alt={`${title} в Перми — GS academy`} fill className="object-cover opacity-35" sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/55 to-[#0a0a0a]" />
         </div>
         <div className="absolute right-0 top-0 bottom-0 w-[55%] hidden lg:block">
-          <Image src={image} alt="" fill className="object-cover" sizes="55vw" priority />
+          <Image src={image} alt={`${title} в Перми — GS academy`} fill className="object-cover" sizes="55vw" priority />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/40" />
         </div>

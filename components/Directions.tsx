@@ -34,7 +34,7 @@ function DirectionCard({ d, i }: { d: (typeof directions)[0]; i: number }) {
             {d.image ? (
               <Image
                 src={d.image}
-                alt={d.title}
+                alt={`${d.title} в Перми — GS academy`}
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import TgLinkHandler from "@/components/TgLinkHandler";
 import { ClientShells } from "@/components/ClientShells";
 import HideOnAdmin from "@/components/HideOnAdmin";
-import reviewsJson from "@/data/reviews.json";
 
 // ← Замени на свой ID счётчика Яндекс.Метрики
 const YM_ID = 44430424;
@@ -35,13 +34,13 @@ const jsonLd = {
     "streetAddress": "ул. Аркадия Гайдара 8б",
     "addressLocality": "Пермь",
     "addressRegion": "Пермский край",
-    "postalCode": "614000",
+    "postalCode": "614077",
     "addressCountry": "RU"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 58.0105,
-    "longitude": 56.2502
+    "latitude": 58.001796,
+    "longitude": 56.29609
   },
   "openingHoursSpecification": [
     {
@@ -57,11 +56,6 @@ const jsonLd = {
       "closes": "17:00"
     }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": String(reviewsJson.length)
-  },
   "sameAs": [
     "https://vk.com/bjjperm59",
     "https://t.me/GSAcademy59"
@@ -88,9 +82,9 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bjj59.ru"),
-  title: "GS academy — Единоборства в Перми | BJJ, Бокс, Грэпплинг",
-  description: "Академия единоборств в Перми: BJJ, бокс, грэпплинг для детей с 3 лет и взрослых. Мотовилихинский район, Городские Горки. Первое занятие бесплатно.",
-  keywords: ["академия единоборств Пермь", "BJJ Пермь", "бокс Пермь", "грэпплинг Пермь", "GS academy", "джиу-джитсу Пермь"],
+  title: "GS academy — клуб единоборств в Перми | BJJ, бокс, грэпплинг, ММА",
+  description: "Клуб единоборств GS academy в Перми: бразильское джиу-джитсу, бокс, грэпплинг и ММА для детей с 3 лет и взрослых. Мотовилиха, ул. Аркадия Гайдара 8б. Первое занятие бесплатно.",
+  keywords: ["клуб единоборств Пермь", "единоборства Пермь", "боевые искусства Пермь", "академия единоборств Пермь", "BJJ Пермь", "бокс Пермь", "грэпплинг Пермь", "ММА Пермь", "GS academy", "джиу-джитсу Пермь"],
   // canonical здесь не задаётся: из корневого layout его наследовала каждая
   // страница без своего (юридические, админка) и объявляла себя копией
   // главной. Главная задаёт свой в app/page.tsx, остальные — у себя.

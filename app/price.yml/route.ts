@@ -22,6 +22,7 @@ export function GET() {
   const offers = PRICE_ITEMS.map(
     (i) => `      <offer id="${esc(i.id)}" available="true">
         <name>${esc(i.name)}</name>
+        <vendor>GS academy</vendor>
         <url>${esc(i.url)}</url>
         <price>${Math.round(i.price)}</price>
         <currencyId>RUR</currencyId>

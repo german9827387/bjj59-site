@@ -7,9 +7,9 @@ import FinalCta from "@/components/FinalCta";
 import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/vzroslym";
-const TITLE = "Единоборства для взрослых с нуля в Перми | GS academy";
+const TITLE = "Бокс и единоборства для взрослых с нуля в Перми | GS academy";
 const DESCRIPTION =
-  "Бокс, джиу-джитсу и грэпплинг для взрослых в Перми: можно начать с нуля, в 30 и в 40+. Группа по уровню, экипировка на месте, первое занятие бесплатно.";
+  "Бокс, джиу-джитсу и грэпплинг для взрослых в Перми: можно начать с нуля, в 30 и в 40+. Группа по уровню, экипировка на месте, первое занятие бесплатно. Мотовилиха, ул. Аркадия Гайдара 8б.";
 
 export const metadata: Metadata = {
   title: TITLE,

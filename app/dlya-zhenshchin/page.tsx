@@ -11,7 +11,7 @@ import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/dlya-zhenshchin";
 const SOURCE = "Для женщин (посадочная)";
-const TITLE = "Единоборства для девушек и женщин в Перми | GS academy";
+const TITLE = "Женский бокс и единоборства для девушек в Перми | GS academy";
 const DESCRIPTION =
   "Бокс, джиу-джитсу и грэпплинг для девушек и женщин в Перми: с нуля, в любом возрасте. Первое занятие бесплатно. Мотовилиха, Аркадия Гайдара 8б.";
 

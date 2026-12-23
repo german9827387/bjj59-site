@@ -8,12 +8,12 @@ import type { Metadata } from "next";
 import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 export const metadata: Metadata = {
-  title: "Расписание тренировок | GS academy Пермь",
-  description: "Расписание тренировок по BJJ, боксу и грэпплингу в GS academy. Пермь, ул. Аркадия Гайдара 8б.",
+  title: "Расписание тренировок в Перми: BJJ, бокс, грэпплинг | GS academy",
+  description: "Расписание тренировок по BJJ, боксу и грэпплингу в Перми — GS academy, Мотовилиха, ул. Аркадия Гайдара 8б. Выберите время и запишитесь на бесплатное занятие.",
   keywords: ["расписание тренировок Пермь", "BJJ расписание", "бокс расписание Пермь", "GS academy расписание"],
   alternates: { canonical: "https://www.bjj59.ru/schedule" },
   openGraph: {
-    title: "Расписание тренировок | GS academy Пермь",
+    title: "Расписание тренировок в Перми: BJJ, бокс, грэпплинг | GS academy",
     description: "Расписание занятий по единоборствам в Перми. BJJ, бокс, грэпплинг.",
     url: "https://www.bjj59.ru/schedule",
     siteName: "GS academy",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Расписание тренировок | GS academy Пермь",
+    title: "Расписание тренировок в Перми: BJJ, бокс, грэпплинг | GS academy",
     description: "Расписание занятий по единоборствам в Перми.",
     images: ["/hero-poster.jpg"],
   },
@@ -60,7 +60,8 @@ export default async function SchedulePage() {
               Еженедельное{" "}
               <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 text-transparent bg-clip-text">
                 расписание
-              </span>
+              </span>{" "}
+              тренировок в Перми
             </h1>
             <p className="text-gray-400 text-lg max-w-xl mx-auto">
               Выбери удобное время и направление — тренировки проходят каждый день

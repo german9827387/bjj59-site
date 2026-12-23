@@ -7,7 +7,7 @@ import FinalCta from "@/components/FinalCta";
 import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 
 const URL = "https://www.bjj59.ru/deti";
-const TITLE = "Единоборства для детей в Перми — с 3 лет | GS academy";
+const TITLE = "Бокс и единоборства для детей в Перми — с 3 лет | GS academy";
 const DESCRIPTION =
   "Бокс и джиу-джитсу для детей в Перми: группы от 3 лет, 6–9 и 10–14 лет, расписание, цены. Первое занятие бесплатно. Мотовилиха, ул. Аркадия Гайдара 8б.";
 

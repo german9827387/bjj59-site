@@ -70,7 +70,7 @@ export default function DirectionPage({
         {/* Mobile: full-bg image */}
         {image && (
           <div className="absolute inset-0 lg:hidden">
-            <Image src={image} alt={title} fill className="object-cover opacity-40" sizes="100vw" />
+            <Image src={image} alt={`${title} в Перми — GS academy`} fill className="object-cover opacity-40" sizes="100vw" />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/55 to-[#0a0a0a]" />
           </div>
         )}
@@ -78,7 +78,7 @@ export default function DirectionPage({
         {/* Desktop: image on right half */}
         {image && (
           <div className="absolute right-0 top-0 bottom-0 w-[55%] hidden lg:block">
-            <Image src={image} alt={title} fill className="object-cover" sizes="55vw" priority />
+            <Image src={image} alt={`${title} в Перми — GS academy`} fill className="object-cover" sizes="55vw" priority />
             {/* Strong left fade */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/70 to-transparent" />
             {/* Bottom fade */}
@@ -246,6 +246,9 @@ export default function DirectionPage({
               </p>
               <p className="text-gray-400 leading-relaxed">
                 Мы создаём дружественную атмосферу, где каждый ученик получает индивидуальное внимание и поддержку. Если у вас уже есть опыт, мы предлагаем группы и индивидуальные тренировки для совершенствования навыков.
+              </p>
+              <p className="text-gray-400 leading-relaxed mt-4">
+                Занятия идут на ул. Аркадия Гайдара 8б, в Мотовилихинском районе (Городские Горки), Пермь.
               </p>
             </Reveal>
 
