@@ -75,6 +75,7 @@ export default function Contacts() {
                   >
                     Открыть на Яндекс Картах →
                   </a>
+                  <a href="/kak-dobratsya" className="text-[#3B82F6] text-sm hover:underline mt-1 block">Как добраться →</a>
                 </div>
               </div>
             </div>

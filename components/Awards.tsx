@@ -27,7 +27,7 @@ const awards: Award[] = [
     source: "Яндекс Карты",
     description: "Награда за доверие и высокие оценки клиентов",
     image: "/yandex.jpg",
-    year: "2024",
+    year: "2025 и 2026",
   },
   {
     id: "alliance",

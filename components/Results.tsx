@@ -56,6 +56,7 @@ const hallOfFame = [
   { src: "/results18.jpg", name: "Баранов Максим",     event: "RCC JJ Open Mat",                           medal: "gold",   rotate: "-2deg",   objPos: "center top", ratio: "1/1"  },
   { src: "/results19.jpg", name: "Баранов Максим",     event: "Профессиональный турнир по ММА",             medal: "gold",   rotate: "2.5deg",  objPos: "center top", ratio: "1/1"  },
   { src: "/results20.jpg", name: "Баранов Максим",     event: "Турнир по боксу",                           medal: "gold",   rotate: "-1.5deg", objPos: "center top", ratio: "1/1"  },
+  { src: "/zaharov.jpg",   name: "Захаров Артемий",    event: "Многократный победитель первенства Пермского края по боксу", medal: "gold",   rotate: "1.5deg",  objPos: "center top", ratio: "2/3"  },
   { src: "/results21.jpg", name: "Куликов Юрий",       event: "Чемпионат мира ACB",                        medal: "silver", rotate: "1deg",    objPos: "center bottom", ratio: "1/1"  },
   { src: "/results22.jpg", name: "Куликов Юрий",       event: "RCC JJ Open Mat",                           medal: "gold",   rotate: "-2.5deg", objPos: "center top", ratio: "1/1"  },
   { src: "/results23.jpg", name: "Чибисов Богдан",     event: "RCC JJ Open Mat",                           medal: "gold",   rotate: "2deg",    objPos: "center top", ratio: "1/1"  },

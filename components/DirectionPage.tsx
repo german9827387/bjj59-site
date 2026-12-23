@@ -27,6 +27,8 @@ interface DirectionPageProps {
   emoji: string;
   image?: string;
   accent?: string;
+  /** Дополнительные секции страницы направления: выводятся перед блоком цен. */
+  children?: React.ReactNode;
 }
 
 const advantages = [
@@ -52,6 +54,7 @@ export default function DirectionPage({
   reasons,
   image,
   accent = "#3B82F6",
+  children,
 }: DirectionPageProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const pathname = usePathname();
@@ -272,6 +275,8 @@ export default function DirectionPage({
           </div>
         </div>
       </section>
+
+      {children}
 
       <Pricing strip="personal" taxBadge="home" />
 

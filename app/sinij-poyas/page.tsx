@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LandingHero, LandingSection, LandingLinks, LandingCtaButton } from "@/components/LandingPage";
+import { LandingHero, LandingSection, LandingLinks, LandingCtaButton, LandingFaq } from "@/components/LandingPage";
 import BeltRoad from "@/components/BeltRoad";
 import { BeltIntroVideos, BeltCourseRequest } from "@/components/BeltMagnet";
 import FinalCta from "@/components/FinalCta";
@@ -33,6 +33,25 @@ export const metadata: Metadata = {
 const giTotal = BELT_ROAD.gi.reduce((n, s) => n + s.techniques.length, 0);
 const nogiTotal = BELT_ROAD.nogi.reduce((n, s) => n + s.techniques.length, 0);
 
+const FAQ_ITEMS = [
+  {
+    q: "Сколько нужно тренироваться до синего пояса?",
+    a: "Единого срока нет: он зависит от того, как часто и регулярно вы занимаетесь, и от решения тренера. Мы не называем сроков заранее и не обещаем пояс к определённой дате. Ориентир по технике — 12 этапов чек-листа на этой странице.",
+  },
+  {
+    q: "Что нужно знать и уметь к синему поясу?",
+    a: `Чек-лист на странице разбит на 12 этапов: от подводящих упражнений и стойки до контроля позиций, гардов и выходов из сабмишенов. В нём ${giTotal} техник в кимоно и ${nogiTotal} без кимоно — открыт всем, без регистрации.`,
+  },
+  {
+    q: "Как проходит аттестация на синий пояс?",
+    a: "Порядок и условия перехода на следующий пояс определяет тренер: уточните их на занятии. Чек-лист на странице — ориентир по технике, он не заменяет решения тренера.",
+  },
+  {
+    q: "Можно ли начать с нуля и нужно ли своё кимоно?",
+    a: "Да, начать можно с нуля — первое занятие в академии бесплатное, экипировку на первое занятие дадим на месте. Подводящие упражнения первого этапа есть в бесплатных вводных видео выше.",
+  },
+];
+
 export default function SinijPoyasPage() {
   return (
     <>
@@ -58,8 +77,8 @@ export default function SinijPoyasPage() {
 
       <LandingSection
         eyebrow="Чек-лист"
-        title="12 этапов до"
-        accentWord="синего пояса"
+        title="12 этапов до синего пояса:"
+        accentWord="закрытый гард, проход гарда, сайд-контроль, кимура"
         lead="Этапы идут от простого к сложному: подводящие упражнения, стойка, контроль позиций, гарды и выходы из сабмишенов."
       >
         <BeltRoad />
@@ -86,6 +105,10 @@ export default function SinijPoyasPage() {
             Сезон онлайн →
           </Link>
         </p>
+      </LandingSection>
+
+      <LandingSection eyebrow="Вопросы и ответы" title="Синий пояс в БЖЖ:" accentWord="частые вопросы">
+        <LandingFaq items={FAQ_ITEMS} />
       </LandingSection>
 
       <LandingLinks current="/sinij-poyas" />

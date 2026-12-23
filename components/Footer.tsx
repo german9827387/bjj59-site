@@ -62,7 +62,7 @@ function subscribeCoarse(onChange: () => void): () => void {
   return () => mq.removeEventListener("change", onChange);
 }
 
-function RouteButton() {
+export function RouteButton() {
   // На сервере — «мышь»: разметка совпадёт с первым клиентским рендером,
   // а настоящий ответ подставится сразу после гидрации.
   const sameTab = useSyncExternalStore(
@@ -103,11 +103,17 @@ const messengers = [
 
 const pageLinks = [
   { label: "Детям", href: "/deti" },
+  { label: "Борьба для детей", href: "/borba-dlya-detej" },
+  { label: "Бокс для детей", href: "/boks-dlya-detey" },
   { label: "Взрослым", href: "/vzroslym" },
+  { label: "Бокс для взрослых", href: "/boks-dlya-vzroslyh" },
   { label: "Персональные тренировки", href: "/personalnye-trenirovki" },
   { label: "Для женщин", href: "/dlya-zhenshchin" },
+  { label: "Самооборона для женщин", href: "/samooborona-dlya-zhenshchin" },
+  { label: "Единоборства в Мотовилихе", href: "/edinoborstva-motoviliha" },
   { label: "Цены", href: "/ceny" },
   { label: "Расписание", href: "/schedule" },
+  { label: "Как добраться", href: "/kak-dobratsya" },
   { label: "Программа на год", href: "/programma" },
   { label: "Дорога к синему поясу", href: "/sinij-poyas" },
   { label: "Налоговый вычет", href: "/nalogovyj-vychet" },
