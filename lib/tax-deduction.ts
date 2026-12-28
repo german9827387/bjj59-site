@@ -60,6 +60,12 @@ export function parsePrice(s: string): number {
   return Number(s.replace(/\D/g, "")) || 0;
 }
 
+/** Возврат с одной оплаты по цене карточки, ₽, вниз до рубля. */
+export function refundFromPrice(price: string): number {
+  // Сначала до копеек: иначе двоичная погрешность могла бы срезать целый рубль.
+  return Math.floor(Math.round(parsePrice(price) * TAX_RATE * 100) / 100);
+}
+
 /**
  * Абонементы для калькулятора: те же записи data/pricing.json, что рисует /ceny.
  * Цена приводится к месяцу делением на срок; срок (в месяцах) — свойство

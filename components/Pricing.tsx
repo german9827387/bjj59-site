@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 import LeadModal from "./LeadModal";
 import PersonalModal from "./PersonalModal";
 import { personalPriceLine, formatPrice } from "@/lib/personal";
-import { TAX_PLANS, calcDeduction } from "@/lib/tax-deduction";
+import { TAX_PLANS, calcDeduction, refundFromPrice } from "@/lib/tax-deduction";
 
 // Значок есть и у семейного абонемента, хотя в калькулятор он не входит (две цены).
 const taxPlanIds = new Set([...TAX_PLANS.map((p) => p.id), "family"]);
@@ -19,6 +19,10 @@ const monthlyAfterTax = monthlyTax
   ? calcDeduction({ pricePerMonth: monthlyTax.pricePerMonth, months: 12, people: 1, otherDeductions: 0 }).perMonthPerPerson
   : 0;
 
+// У семейного две цены, в карточке крупно — первого члена семьи, с неё и считаем.
+const taxBadgeText = (plan: { id: string; price: string }) =>
+  `Налоговый вычет ${formatPrice(refundFromPrice(plan.price))} ₽${plan.id === "family" ? " за первого" : ""}`;
+
 const plans = pricingJson;
 const personalPrice = personalPriceLine();
 
@@ -26,7 +30,7 @@ type PricingProps = {
   /** Полоска под блоком цен: сертификат (по умолчанию) или персональные тренировки */
   strip?: "gift" | "personal";
   /**
-   * Значок «−13% с налоговым вычетом» на карточках абонементов. true — ведёт к калькулятору
+   * Значок «Налоговый вычет N ₽» на карточках абонементов. true — ведёт к калькулятору
    * на странице (/ceny). "home" — калькулятора на странице нет: значок некликабельный, под
    * карточками строка с расчётом и ссылка на /ceny#vychet-calc.
    */
@@ -114,14 +118,14 @@ export default function Pricing({ strip = "gift", taxBadge = false }: PricingPro
                 {taxBadge && taxPlanIds.has(plan.id) &&
                   (taxBadge === "home" ? (
                     <span className={`self-start -mt-1 sm:-mt-2 mb-3 sm:mb-4 text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-md leading-tight ${plan.highlight ? "bg-white/15 text-white" : "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"}`}>
-                      −13% с налоговым вычетом
+                      {taxBadgeText(plan)}
                     </span>
                   ) : (
                     <a
                       href="#vychet-calc"
                       className={`self-start -mt-1 sm:-mt-2 mb-3 sm:mb-4 text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-md leading-tight transition-colors ${plan.highlight ? "bg-white/15 text-white hover:bg-white/25" : "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/20"}`}
                     >
-                      −13% с налоговым вычетом
+                      {taxBadgeText(plan)}
                     </a>
                   ))}
 
@@ -163,6 +167,15 @@ export default function Pricing({ strip = "gift", taxBadge = false }: PricingPro
               Посчитать для своей семьи →
             </Link>
           </div>
+        )}
+
+        {taxBadge && (
+          <p className="mt-3 text-center text-gray-500 text-xs">
+            Это 13% от абонемента, их возвращает налоговая тому, кто платит НДФЛ.{" "}
+            <Link href="/nalogovyj-vychet" className="underline underline-offset-4 hover:text-blue-300 transition-colors">
+              Как оформить →
+            </Link>
+          </p>
         )}
 
         {/* Полоска под блоком цен: персональные (страницы направлений) или сертификат (главная); не карточкой — сломала бы сетку 4+4 */}

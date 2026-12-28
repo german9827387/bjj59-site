@@ -10,14 +10,9 @@
       "Заморозим абонемент без справок"
     ],
     "ctaPrimary": "Записаться на бесплатное занятие",
-    "ctaNote": "Академия в перечне Минспорта — вернёте 13% стоимости тренировок",
+    "ctaNote": "Налоговый вычет: с абонемента на месяц можно вернуть 845 ₽ — академия в перечне Минспорта",
     "ctaSecondary": "Наши направления",
     "stats": [
-      {
-        "target": 513,
-        "suffix": "+",
-        "label": "Учеников"
-      },
       {
         "target": 90,
         "suffix": "",
@@ -38,7 +33,7 @@
     "vk": "https://vk.com/bjjperm59",
     "yandexMaps": "https://yandex.ru/maps/org/gsacademy/13932890682/",
     "yandexReviews": "https://yandex.ru/maps/org/gsacademy/13932890682/reviews/",
-    "reviewsCount": "150+",
+    "reviewsCount": "200+",
     "reviewLinks": {
       "Google": "https://share.google/wamJ2J4V16Fb88CiK",
       "2ГИС": "https://2gis.ru/perm/firm/70000001006776807/tab/reviews",

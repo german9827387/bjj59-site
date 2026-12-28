@@ -7,7 +7,7 @@ import { TG_URL, MAX_URL } from "@/lib/contacts";
 import { statTarget } from "@/lib/academy";
 
 
-const { hero } = settingsJson;
+const { hero, contacts } = settingsJson;
 
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -226,12 +226,11 @@ export default function Hero() {
             иначе оказывались за краем, и человек принимал решение, не увидев
             ни одного доказательства. На десктопе порядок прежний. */}
         <div className={`hero-fade order-4 sm:order-6 grid grid-cols-2 gap-2 sm:flex sm:gap-0 sm:border-t sm:border-white/10 sm:pt-5 mt-[18px] sm:mt-14 mb-0 w-full sm:max-w-none`} style={{ animationDelay: "0.7s" }}>
-          {/* Оценка — первая ячейка ленты, как в макете. На телефоне лента
-              превращается в плашки, и оценка уходит отдельной строкой ниже. */}
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:flex-nowrap rounded-md bg-[rgba(9,13,22,0.68)] border border-[rgba(148,178,222,0.13)] px-[13px] py-[11px] sm:items-center sm:gap-2.5 sm:rounded-none sm:bg-transparent sm:border-0 sm:p-0 sm:pr-7 sm:border-r sm:border-white/10">
-            <span className="text-white text-[19px] sm:text-[22px] font-bold tracking-[-0.02em] leading-none">5.0</span>
-            <span className="text-[#7E8CA0] sm:text-[#5D6B80] text-[10.5px] sm:text-[11.5px] leading-[1.35] text-left">оценка<span className="hidden sm:inline"><br />Google · Яндекс · 2ГИС</span></span>
-            <span className="basis-full sm:hidden text-[#7E8CA0] text-[10.5px] leading-none whitespace-nowrap">Google · Яндекс · 2ГИС</span>
+          {/* Оценка и число отзывов — первая ячейка ленты. На телефоне занимает
+              всю строку, остальные две цифры встают парой под ней. */}
+          <div className="col-span-2 flex flex-col justify-center gap-1 rounded-md bg-[rgba(9,13,22,0.68)] border border-[rgba(148,178,222,0.13)] px-[13px] py-[11px] sm:rounded-none sm:bg-transparent sm:border-0 sm:p-0 sm:pr-7 sm:border-r sm:border-white/10">
+            <span className="text-white text-[19px] sm:text-[22px] font-bold tracking-[-0.02em] leading-none whitespace-nowrap">5.0 ★ · {contacts.reviewsCount} отзывов</span>
+            <span className="text-[#7E8CA0] sm:text-[#5D6B80] text-[10.5px] sm:text-[11.5px] leading-[1.35] text-left">Яндекс · 2ГИС · Google · ВК</span>
           </div>
           {hero.stats.map((stat) => (
             <div

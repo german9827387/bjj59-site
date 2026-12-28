@@ -35,15 +35,14 @@ export default function Home() {
       <GymGallery />
       {/* <Trainers /> — блок скрыт; при возврате вернуть и ссылку в navLinks (components/Navbar.tsx) */}
       <WhyUs />
-      {/* Вопросы взрослых новичков — до отзывов и формы: снимаем «поздно ли
-          мне» прежде, чем просим оставить телефон. */}
-      <FAQ variant="adults" />
+      {/* Единственный блок вопросов — до отзывов и формы: снимаем сомнения
+          прежде, чем просим оставить телефон. */}
+      <FAQ />
       <Reviews />
       <LeadForm />
+      <FirstTraining />
       <Pricing taxBadge="home" />
       <PersonalTraining />
-      <FAQ />
-      <FirstTraining />
       <Awards />
       <Results />
       <Suspense>
