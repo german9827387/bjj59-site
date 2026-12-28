@@ -6,6 +6,7 @@ import Pricing from "./Pricing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import directionsJson from "@/data/directions.json";
+import settingsJson from "@/data/settings.json";
 import Reveal from "./Reveal";
 import { yearsInPerm } from "@/lib/academy";
 import LeadModal from "./LeadModal";
@@ -31,6 +32,8 @@ interface DirectionPageProps {
   children?: React.ReactNode;
 }
 
+const { contacts } = settingsJson;
+
 const advantages = [
   "Профессиональный тренерский состав с педагогическим образованием",
   "Современные залы с качественным оборудованием",
@@ -42,7 +45,7 @@ const advantages = [
 
 const stats = [
   { num: String(yearsInPerm()), label: "лет в Перми" },
-  { num: "513+", label: "учеников" },
+  { num: "5.0 ★", label: `${contacts.reviewsCount} отзывов` },
 ];
 
 export default function DirectionPage({
